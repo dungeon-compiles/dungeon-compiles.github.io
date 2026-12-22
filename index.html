@@ -582,10 +582,62 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
 .egg-credits .c-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:2;
   width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);
   background:rgba(255,255,255,.06);color:var(--ink);font-size:18px;line-height:1}
+/* rickroll: the button nobody is supposed to press */
+.rick-btn{border:2px solid rgba(0,0,0,.85);background:var(--coral);color:#3d1306;
+  font-weight:800;font-size:13.5px;letter-spacing:.02em;padding:9px 16px;border-radius:12px;
+  min-height:44px;transform:rotate(-2deg);box-shadow:0 14px 34px rgba(255,122,89,.25);
+  transition:transform .35s var(--ease),box-shadow .35s}
+.rick-btn:hover{transform:rotate(1.5deg) translateY(-2px);box-shadow:0 18px 40px rgba(255,122,89,.36)}
+.rick-btn:active{transform:rotate(0deg) scale(.96)}
+.rick-backdrop{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.78);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+  padding:18px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  opacity:0;transition:opacity .35s var(--ease)}
+.rick-backdrop[hidden]{display:none}
+.rick-backdrop.open{opacity:1}
+.rick-card{width:min(680px,100%);border:1px solid var(--line2);border-radius:26px;
+  padding:26px 24px 22px;background:linear-gradient(165deg,#1c1c1c,#080808);
+  box-shadow:0 40px 100px rgba(0,0,0,.7);position:relative;
+  transform:translateY(34px) rotate(.6deg);transition:transform .5s var(--ease)}
+.rick-backdrop.open .rick-card{transform:translateY(0) rotate(-.4deg)}
+.rick-card h2{font-size:clamp(28px,7vw,40px);font-weight:800;margin-top:4px;padding-right:48px}
+.rick-card h2 em{font-style:normal;color:var(--coral)}
+.rick-sub{color:var(--muted);font-size:15.5px;margin:8px 0 0}
+.rick-sub .hand{color:var(--amber);font-size:22px;font-weight:700}
+.rick-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);
+  font-size:17px;line-height:1;z-index:2}
+.rick-close:hover{background:rgba(255,255,255,.12)}
+.rick-stage{margin-top:20px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:#000;aspect-ratio:16/9;display:grid;place-items:center}
+.rick-stage iframe{width:100%;height:100%;border:0;display:block}
+.rick-loading{text-align:center;padding:24px;font-family:"JetBrains Mono",monospace}
+.rick-loading .r-spin{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;
+  border:4px solid rgba(255,255,255,.14);border-top-color:var(--coral);
+  animation:rickSpin .8s linear infinite}
+@keyframes rickSpin{to{transform:rotate(360deg)}}
+.rick-loading p{margin:0;color:var(--muted);font-size:14px}
+.rick-loading p b{color:var(--lime);font-weight:600}
+.rick-bar{width:min(280px,70vw);height:8px;border-radius:99px;margin:16px auto 0;
+  background:rgba(255,255,255,.1);overflow:hidden}
+.rick-bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--lime),var(--amber),var(--coral));
+  animation:rickLoad 1.35s var(--ease) forwards}
+@keyframes rickLoad{0%{width:4%}55%{width:68%}100%{width:100%}}
+.rick-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  justify-content:space-between;margin-top:18px}
+.rick-foot .mono{font-size:12px;color:var(--faint)}
+.rick-foot a{color:var(--sky);font-weight:800;font-size:14px;text-decoration:none;
+  padding:8px 2px;min-height:40px;display:inline-flex;align-items:center}
+.rick-foot a:hover{text-decoration:underline}
+@media(max-width:560px){.rick-card{padding:22px 16px 18px}.rick-btn{font-size:13px}}
 @media(prefers-reduced-motion:reduce){
   .sticker.egg-spin,main.egg-jelly,.egg-press-ring{animation:none}
   .egg-credits .roll{animation:none;transform:none;top:50%;translate:0 -50%}
-  .egg-toast,.egg-shake-sticker,.egg-alfred,.egg-alfred-backdrop{transition:none}
+  .egg-toast,.egg-shake-sticker,.egg-alfred,.egg-alfred-backdrop,
+  .rick-backdrop,.rick-card,.rick-btn{transition:none}
+  .rick-loading .r-spin,.rick-bar i{animation:none}
+  .rick-bar i{width:100%}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -989,6 +1041,12 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
         </div>
         <div class="log-lines">
           <div class="log-line">
+            <span class="log-date">23 Dec 2026</span>
+            <span class="log-tag eggs">Easter eggs</span>
+            <p><strong>Hid one more thing</strong> somewhere on this page. It is clearly
+              labelled, and you absolutely should not press it. Seriously. Don't.</p>
+          </div>
+          <div class="log-line">
             <span class="log-date">22 Dec 2026</span>
             <span class="log-tag tonight">Tonight</span>
             <p><strong>Five upgrades in one evening</strong> — a live Pune time-and-weather chip,
@@ -1107,6 +1165,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   <div class="wrap foot">
     <span id="eggCopyright">© 2026 Hemant Bhalsing · Pune, India</span>
     <span class="visitor-count" id="visitorCounter" title="Counted once per visit">$ visitors: <b id="visitorCount">…</b></span>
+    <button class="rick-btn" id="rickBtn" type="button" aria-haspopup="dialog">⚠ do not press</button>
     <span class="mono" style="font-size:12.5px">built by hand · no trackers · just tinkering</span>
     <a href="#top">Back to top ↑</a>
   </div>
@@ -1143,6 +1202,21 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
       <div><dt>Special thanks</dt><dd>whoever triple-tapped the footer</dd></div>
     </dl>
     <p class="c-end">No spreadsheets were harmed in the making of this site.<br>© 2026 · thanks for poking around</p>
+  </div>
+</div>
+
+<!-- rickroll: nothing loads until the button is pressed -->
+<div class="rick-backdrop" id="rickBackdrop" hidden>
+  <div class="rick-card" role="dialog" aria-modal="true" aria-labelledby="rickTitle">
+    <button class="rick-close" id="rickClose" type="button" aria-label="Close — make it stop">✕</button>
+    <h2 id="rickTitle">you've been <em>rickrolled.</em></h2>
+    <p class="rick-sub">You were warned. In writing. Twice.
+      <span class="hand">never gonna give you up ♪</span></p>
+    <div class="rick-stage" id="rickStage" aria-live="polite"></div>
+    <div class="rick-foot">
+      <span class="mono">$ ./do-not-press --regrets=1</span>
+      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">video not playing? open on YouTube ↗</a>
+    </div>
   </div>
 </div>
 
@@ -1986,6 +2060,68 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   } else if (countEl){
     countEl.textContent = "—";
   }
+})();
+</script>
+<script>
+/* Rickroll — the footer button nobody is supposed to press.
+   Fake "loading secret…" first, then Rick. The YouTube iframe is only
+   created after the tap, so nothing loads (or autoplays) before that. */
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var btn = document.getElementById("rickBtn");
+  var backdrop = document.getElementById("rickBackdrop");
+  var stage = document.getElementById("rickStage");
+  var closeBtn = document.getElementById("rickClose");
+  if (!btn || !backdrop || !stage || !closeBtn) return;
+  var revealTimer = null, lastFocus = null;
+
+  function openRick(){
+    lastFocus = document.activeElement;
+    backdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    stage.innerHTML =
+      '<div class="rick-loading" role="status">' +
+        '<div class="r-spin" aria-hidden="true"></div>' +
+        '<p>$ loading secret<b>…</b></p>' +
+        '<div class="rick-bar" aria-hidden="true"><i></i></div>' +
+      "</div>";
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ backdrop.classList.add("open"); });
+    });
+    if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+    closeBtn.focus({ preventScroll: true });
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(function(){
+      if (backdrop.hidden) return;
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" +
+        "?autoplay=1&rel=0&playsinline=1";
+      frame.title = "Rick Astley — Never Gonna Give You Up";
+      frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      stage.innerHTML = "";
+      stage.appendChild(frame);
+      if (navigator.vibrate) navigator.vibrate(45);
+    }, reduced ? 500 : 1450);
+  }
+  function closeRick(){
+    clearTimeout(revealTimer);
+    backdrop.classList.remove("open");
+    stage.innerHTML = ""; /* removing the iframe stops the music */
+    document.body.style.overflow = "";
+    setTimeout(function(){ backdrop.hidden = true; }, reduced ? 0 : 360);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", openRick);
+  closeBtn.addEventListener("click", closeRick);
+  backdrop.addEventListener("click", function(e){
+    if (e.target === backdrop) closeRick();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !backdrop.hidden) closeRick();
+  });
 })();
 </script>
 </body>
