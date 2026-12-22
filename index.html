@@ -218,6 +218,67 @@ header.scrolled{background:rgba(0,0,0,.82);backdrop-filter:blur(16px) saturate(1
   .identity-copy p{font-size:14.5px}
 }
 
+/* live Pune chip */
+.identity-meta .pune-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+  border-radius:16px;padding:8px 13px;line-height:1.5;max-width:100%;
+  border-color:rgba(198,241,109,.4);background:rgba(198,241,109,.06)}
+.identity-meta .pune-chip span{border:0;padding:0;background:none}
+.pune-chip .pune-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;
+  box-shadow:0 0 0 0 rgba(198,241,109,.55);animation:pulse 2.2s infinite}
+.pune-chip #puneTime{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.pune-chip #puneWeather{color:var(--sky)}
+
+/* tilt-to-shine stickers: holographic sheen driven by --shine / --shine-y */
+.sticker{overflow:hidden;--shine:0;--shine-y:0;--shine-o:.16;
+  transition:rotate .18s linear}
+.sticker::after{content:"";position:absolute;inset:-45%;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.75) 44%,
+    rgba(198,241,109,.55) 51%,rgba(110,211,223,.55) 57%,rgba(167,139,250,.45) 63%,transparent 74%);
+  transform:translate(calc(var(--shine)*46%),calc(var(--shine-y)*22%));
+  opacity:var(--shine-o);mix-blend-mode:soft-light;transition:opacity .25s,transform .18s linear}
+@media(min-width:861px) and (max-width:1140px){
+  .nav{gap:16px}.nav nav a{padding:10px 9px;font-size:14px}.nav .where{display:none}}
+
+/* tinkering log */
+.log-panel{border:1px solid var(--line2);border-radius:26px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(28,28,28,.78),rgba(9,9,9,.92))}
+.log-head{display:flex;align-items:center;gap:8px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.log-head i{width:11px;height:11px;border-radius:50%}
+.log-head i:nth-child(1){background:var(--coral)}
+.log-head i:nth-child(2){background:var(--amber)}
+.log-head i:nth-child(3){background:var(--lime)}
+.log-head .path{margin-left:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint)}
+.log-head .tail{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+  color:var(--sky);border:1px solid rgba(110,211,223,.4);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.log-lines{padding:10px 0}
+.log-line{display:grid;grid-template-columns:104px 104px minmax(0,1fr);gap:6px 18px;align-items:start;
+  padding:15px 26px;transition:background .3s}
+.log-line:hover{background:rgba(255,255,255,.035)}
+.log-date{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--lime);
+  padding-top:3px;white-space:nowrap}
+.log-tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;justify-self:start;margin-top:1px}
+.log-tag.launch{color:var(--lime);border:1px solid rgba(198,241,109,.45);background:rgba(198,241,109,.07)}
+.log-tag.theme{color:var(--violet);border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.08)}
+.log-tag.eggs{color:var(--amber);border:1px solid rgba(255,194,75,.45);background:rgba(255,194,75,.07)}
+.log-tag.alfred{color:var(--sky);border:1px solid rgba(110,211,223,.45);background:rgba(110,211,223,.07)}
+.log-tag.tonight{color:var(--coral);border:1px solid rgba(255,122,89,.5);background:rgba(255,122,89,.08)}
+.log-line p{margin:0;color:var(--muted);font-size:15.5px;max-width:66ch}
+.log-line p strong{color:var(--ink)}
+.log-foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;
+  padding:16px 26px 20px;border-top:1px dashed var(--line)}
+.log-foot .mono{font-size:12.5px;color:var(--faint)}
+.log-foot .mono b{color:var(--lime);font-weight:600}
+.log-foot .hand{font-size:23px;color:var(--amber);font-weight:700;transform:rotate(-1.5deg)}
+@media(max-width:640px){
+  .log-line{grid-template-columns:auto auto;gap:8px 12px;padding:15px 20px}
+  .log-line p{grid-column:1/-1}
+  .log-head .tail{display:none}
+  .log-foot{padding:14px 20px 18px}
+}
+.visitor-count{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint)}
+.visitor-count b{color:var(--lime);font-weight:600;font-variant-numeric:tabular-nums}
+
 /* now */
 .now-board{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:20px;align-items:stretch}
 @media(max-width:900px){.now-board{grid-template-columns:minmax(0,1fr)}}
@@ -557,6 +618,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
       <a href="#toolbox">Toolbox</a>
       <a href="#playground">Playground</a>
       <a href="#lab">Lab bench</a>
+      <a href="#log">Log</a>
       <a href="#notes">Notes</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -587,7 +649,13 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
               <p><strong>Curious builder in Pune.</strong> Data by day, experiments by night,
                 and a workbench that never quite gets tidied.</p>
               <div class="identity-meta" aria-label="At a glance">
-                <span><b>●</b> Pune, India</span>
+                <span class="pune-chip" id="puneChip" aria-label="Live in Pune: local time and weather">
+                  <i class="pune-dot" aria-hidden="true"></i>
+                  <span>Pune</span>
+                  <b id="puneTime">--:--:--</b><span>IST</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="puneWeather">checking the sky…</span>
+                </span>
                 <span>now · Dec 2026</span>
               </div>
             </div>
@@ -904,11 +972,68 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
     </div>
   </section>
 
+  <!-- TINKERING LOG — to append: copy one .log-line block, change the date,
+       tag (launch/theme/eggs/alfred/tonight) and the one-liner. Newest first. -->
+  <section id="log">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">06 — Tinkering log</div><h2>Notes from the bench, <em>dated.</em></h2></div>
+        <p>One line per experiment, newest first. The bench keeps a diary now —
+          mostly so future-me can see how far the rabbit hole goes.</p>
+      </div>
+      <div class="log-panel reveal">
+        <div class="log-head" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span class="path">hemant@pune: ~/tinkering.log</span>
+          <span class="tail">TAIL -F</span>
+        </div>
+        <div class="log-lines">
+          <div class="log-line">
+            <span class="log-date">22 Dec 2026</span>
+            <span class="log-tag tonight">Tonight</span>
+            <p><strong>Five upgrades in one evening</strong> — a live Pune time-and-weather chip,
+              stickers that shine when you tilt your phone, this log, a visitor counter,
+              and tiny haptic ticks. The bench never sleeps.</p>
+          </div>
+          <div class="log-line">
+            <span class="log-date">22 Dec 2026</span>
+            <span class="log-tag eggs">Easter eggs</span>
+            <p><strong>Hid four Easter eggs</strong> around the site — seven taps, a shake,
+              a long-press, a triple-tap. No instructions. Poking around is the point.</p>
+          </div>
+          <div class="log-line">
+            <span class="log-date">22 Dec 2026</span>
+            <span class="log-tag alfred">Alfred</span>
+            <p><strong>Alfred mode unlocked</strong> — long-press anywhere and the butler
+              appears with a dry one-liner. He has opinions about my sleep schedule.</p>
+          </div>
+          <div class="log-line">
+            <span class="log-date">22 Dec 2026</span>
+            <span class="log-tag theme">Theme</span>
+            <p><strong>Went all black</strong> — true-black background, charcoal cards,
+              vivid accents, and an HB monogram polaroid. That's me, in letters.</p>
+          </div>
+          <div class="log-line">
+            <span class="log-date">22 Dec 2026</span>
+            <span class="log-tag launch">Launch</span>
+            <p><strong>This site went live</strong> — a personal corner of the internet for
+              data, AI tinkering and self-hosted tech, with a December “Now” snapshot
+              and a share-preview card for good measure.</p>
+          </div>
+        </div>
+        <div class="log-foot">
+          <span class="mono">$ tail -f tinkering.log <b>▊</b></span>
+          <span class="hand">new lines land here — check back</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- NOTES -->
   <section id="notes">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><div class="kicker">06 — Notes to self</div><h2>How my brain <em>is wired.</em></h2></div>
+        <div><div class="kicker">07 — Notes to self</div><h2>How my brain <em>is wired.</em></h2></div>
         <p>The principles behind every project on this page — personal or otherwise.</p>
       </div>
       <div class="split">
@@ -981,6 +1106,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
 <footer>
   <div class="wrap foot">
     <span id="eggCopyright">© 2026 Hemant Bhalsing · Pune, India</span>
+    <span class="visitor-count" id="visitorCounter" title="Counted once per visit">$ visitors: <b id="visitorCount">…</b></span>
     <span class="mono" style="font-size:12.5px">built by hand · no trackers · just tinkering</span>
     <a href="#top">Back to top ↑</a>
   </div>
@@ -1121,14 +1247,17 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
     })();
   }
 
-  /* draggable stickers */
+  /* draggable stickers (+ haptic ticks where the phone supports them) */
+  function haptic(ms){ if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
   document.querySelectorAll("[data-drag]").forEach(function(el){
-    var startX, startY, origX = 0, origY = 0, dragging = false;
+    var startX, startY, origX = 0, origY = 0, dragging = false, lastTickAt = 0;
     el.addEventListener("pointerdown", function(e){
       dragging = true;
       startX = e.clientX; startY = e.clientY;
+      lastTickAt = 0;
       el.setPointerCapture(e.pointerId);
       el.style.zIndex = 10;
+      haptic(8);
       e.preventDefault();
     });
     el.addEventListener("pointermove", function(e){
@@ -1137,12 +1266,15 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
       var dy = origY + (e.clientY - startY);
       el.style.translate = dx + "px " + dy + "px";
       el.dataset.dx = dx; el.dataset.dy = dy;
+      var travelled = Math.hypot(e.clientX - startX, e.clientY - startY);
+      if (travelled - lastTickAt >= 70){ lastTickAt = travelled; haptic(4); }
     });
     function end(){
       if (!dragging) return;
       dragging = false;
       origX = parseFloat(el.dataset.dx || 0);
       origY = parseFloat(el.dataset.dy || 0);
+      if (lastTickAt > 0) haptic(10);
     }
     el.addEventListener("pointerup", end);
     el.addEventListener("pointercancel", end);
@@ -1482,6 +1614,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   if (portrait){
     portrait.addEventListener("click", function(){
       tapCount++;
+      if (tapCount < 7 && navigator.vibrate) navigator.vibrate(6);
       clearTimeout(tapTimer);
       tapTimer = setTimeout(function(){
         tapCount = 0;
@@ -1553,18 +1686,32 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
     motionAttached = true;
     window.addEventListener("devicemotion", onMotion);
   }
-  if (typeof DeviceMotionEvent !== "undefined" &&
-      typeof DeviceMotionEvent.requestPermission === "function"){
-    /* iOS: motion needs permission, asked once on the first tap that
-       isn't a link/button — denied or dismissed just means no shake egg. */
+  var needsMotionPerm = typeof DeviceMotionEvent !== "undefined" &&
+      typeof DeviceMotionEvent.requestPermission === "function";
+  var needsOrientPerm = typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function";
+  if (needsMotionPerm || needsOrientPerm){
+    /* iOS: motion + orientation need permission, asked once on the first tap
+       that isn't a link/button — denied just means no shake/tilt eggs. */
     var askMotion = function(e){
       if (e.target.closest && e.target.closest("a,button")) return;
       document.removeEventListener("click", askMotion, true);
-      try {
-        DeviceMotionEvent.requestPermission().then(function(res){
-          if (res === "granted") attachMotion();
-        }).catch(function(){ /* no-op */ });
-      } catch (err) { /* no-op */ }
+      var jobs = [];
+      if (needsMotionPerm){
+        try {
+          jobs.push(DeviceMotionEvent.requestPermission().then(function(res){
+            if (res === "granted") attachMotion();
+          }).catch(function(){ /* no-op */ }));
+        } catch (err) { /* no-op */ }
+      }
+      if (needsOrientPerm){
+        try {
+          jobs.push(DeviceOrientationEvent.requestPermission().then(function(res){
+            if (res === "granted") window.dispatchEvent(new Event("hb:orientation-granted"));
+          }).catch(function(){ /* no-op */ }));
+        } catch (err) { /* no-op */ }
+      }
+      if (window.Promise) Promise.all(jobs).catch(function(){ /* no-op */ });
     };
     document.addEventListener("click", askMotion, true);
   } else if ("DeviceMotionEvent" in window){
@@ -1689,6 +1836,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   });
   if (copyright){
     copyright.addEventListener("click", function(){
+      if (navigator.vibrate) navigator.vibrate(6);
       var now = Date.now();
       creditTaps = creditTaps.filter(function(t){ return now - t < 900; });
       creditTaps.push(now);
@@ -1698,6 +1846,145 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
         openCredits();
       }
     });
+  }
+})();
+</script>
+<script>
+/* Tonight's batch: live Pune chip, tilt-to-shine stickers, visitor counter.
+   Everything feature-detected; every failure is a quiet no-op. */
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  /* ---------- 1) live Pune chip: IST clock + Open-Meteo weather ---------- */
+  var timeEl = document.getElementById("puneTime");
+  var weatherEl = document.getElementById("puneWeather");
+  if (timeEl){
+    var fmt = null;
+    try {
+      fmt = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit",
+        second: "2-digit", hour12: true
+      });
+    } catch (e) { fmt = null; }
+    var tickClock = function(){
+      timeEl.textContent = fmt ? fmt.format(new Date()) : new Date().toLocaleTimeString("en-IN");
+    };
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+  function weatherLabel(code, isDay){
+    if (code === 0) return (isDay ? "☀︎" : "☾") + " clear";
+    if (code === 1) return (isDay ? "☀︎" : "☾") + " mostly clear";
+    if (code === 2) return "⛅︎ partly cloudy";
+    if (code === 3) return "☁︎ overcast";
+    if (code === 45 || code === 48) return "≋ foggy";
+    if (code >= 51 && code <= 57) return "☂︎ drizzle";
+    if (code >= 61 && code <= 67) return "☂︎ rain";
+    if (code >= 71 && code <= 77) return "❄︎ snow";
+    if (code >= 80 && code <= 82) return "☂︎ showers";
+    if (code === 85 || code === 86) return "❄︎ snow showers";
+    if (code >= 95) return "⚡︎ thunderstorm";
+    return "☁︎ Pune skies";
+  }
+  var weatherFetchedAt = 0;
+  function loadWeather(){
+    if (!weatherEl || !window.fetch) return;
+    weatherFetchedAt = Date.now();
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 7000) : null;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=18.5204&longitude=73.8567" +
+          "&current=temperature_2m,weather_code,is_day&timezone=Asia%2FKolkata",
+          ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){ if (!r.ok) throw new Error("weather " + r.status); return r.json(); })
+      .then(function(d){
+        if (timer) clearTimeout(timer);
+        var c = d && d.current;
+        if (!c || typeof c.temperature_2m !== "number") throw new Error("weather shape");
+        weatherEl.textContent = Math.round(c.temperature_2m) + "°C · " +
+          weatherLabel(c.weather_code, c.is_day === 1);
+      })
+      .catch(function(){
+        if (timer) clearTimeout(timer);
+        weatherEl.textContent = "weather offline";
+      });
+  }
+  loadWeather();
+  setInterval(loadWeather, 15 * 60 * 1000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && Date.now() - weatherFetchedAt > 15 * 60 * 1000) loadWeather();
+  });
+
+  /* ---------- 2) tilt-to-shine stickers ---------- */
+  var stickers = Array.prototype.slice.call(document.querySelectorAll(".sticker"));
+  var tiltFactors = [-1, 0.7, -1.35];
+  function applyShine(nx, ny){
+    stickers.forEach(function(el, i){
+      var f = tiltFactors[i % tiltFactors.length];
+      el.style.setProperty("--shine", (nx * f).toFixed(3));
+      el.style.setProperty("--shine-y", (ny * f).toFixed(3));
+      el.style.setProperty("--shine-o", (0.16 + Math.min(1, Math.abs(nx)) * 0.62).toFixed(3));
+      el.style.rotate = (nx * 3.2 * f).toFixed(2) + "deg";
+    });
+  }
+  function clamp(v){ return Math.max(-1, Math.min(1, v)); }
+  if (!reduced && stickers.length){
+    var orientationAttached = false;
+    var attachOrientation = function(){
+      if (orientationAttached) return;
+      orientationAttached = true;
+      window.addEventListener("deviceorientation", function(e){
+        if (e.gamma === null || e.gamma === undefined) return;
+        applyShine(clamp(e.gamma / 28), clamp(((e.beta || 40) - 40) / 28));
+      }, { passive: true });
+    };
+    if (typeof DeviceOrientationEvent !== "undefined" &&
+        typeof DeviceOrientationEvent.requestPermission === "function"){
+      /* iOS permission is requested with the shake egg's first tap */
+      window.addEventListener("hb:orientation-granted", attachOrientation);
+    } else if ("DeviceOrientationEvent" in window){
+      attachOrientation();
+    }
+    if (finePointer){
+      /* desktop stand-in: moving the mouse across the bench catches the light */
+      var benchWrap = document.querySelector(".bench");
+      if (benchWrap){
+        benchWrap.addEventListener("pointermove", function(e){
+          var r = benchWrap.getBoundingClientRect();
+          applyShine(clamp(((e.clientX - r.left) / r.width - .5) * 2),
+                     clamp(((e.clientY - r.top) / r.height - .5) * 2));
+        }, { passive: true });
+        benchWrap.addEventListener("pointerleave", function(){ applyShine(0, 0); });
+      }
+    }
+  }
+
+  /* ---------- 4) terminal visitor counter (Abacus, no signup) ---------- */
+  var countEl = document.getElementById("visitorCount");
+  if (countEl && window.fetch){
+    var counted = false;
+    try { counted = sessionStorage.getItem("hb-visitor-counted") === "1"; } catch (e) {}
+    var endpoint = "https://abacus.jasoncameron.dev/" + (counted ? "get" : "hit") +
+      "/dungeon-compiles-github-io/visitors";
+    var cCtrl = ("AbortController" in window) ? new AbortController() : null;
+    var cTimer = cCtrl ? setTimeout(function(){ cCtrl.abort(); }, 6000) : null;
+    fetch(endpoint, cCtrl ? { signal: cCtrl.signal } : {})
+      .then(function(r){ if (!r.ok) throw new Error("counter " + r.status); return r.json(); })
+      .then(function(d){
+        if (cTimer) clearTimeout(cTimer);
+        if (!d || typeof d.value !== "number" || d.value < 0) throw new Error("counter shape");
+        countEl.textContent = d.value.toLocaleString("en-IN");
+        try { sessionStorage.setItem("hb-visitor-counted", "1"); } catch (e) {}
+      })
+      .catch(function(){
+        if (cTimer) clearTimeout(cTimer);
+        countEl.textContent = "—";
+        var wrap = document.getElementById("visitorCounter");
+        if (wrap) wrap.title = "Counter is napping — try a refresh";
+      });
+  } else if (countEl){
+    countEl.textContent = "—";
   }
 })();
 </script>
