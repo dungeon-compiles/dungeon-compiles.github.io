@@ -609,9 +609,13 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   font-size:17px;line-height:1;z-index:2}
 .rick-close:hover{background:rgba(255,255,255,.12)}
 .rick-stage-wrap{position:relative;margin-top:20px}
-.rick-stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;
+.rick-stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
   background:#000;aspect-ratio:16/9;display:grid;place-items:center}
-.rick-stage iframe{width:100%;height:100%;border:0;display:block}
+/* Fully native feel: the player can never be tapped, so no tap can
+   reach YouTube branding/links. Slightly overscaled inside the clipped
+   stage to crop the logo edges out of view. */
+.rick-stage iframe{width:100%;height:100%;border:0;display:block;
+  pointer-events:none;transform:scale(1.02);transform-origin:50% 50%}
 .rick-loading{position:absolute;inset:0;z-index:3;display:grid;place-items:center;
   background:#000;border-radius:18px;pointer-events:none;text-align:center;
   padding:24px;font-family:"JetBrains Mono",monospace;
@@ -632,9 +636,13 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
 .rick-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
   justify-content:space-between;margin-top:18px}
 .rick-foot .mono{font-size:12px;color:var(--faint)}
-.rick-foot a{color:var(--faint);font-weight:600;font-size:12px;text-decoration:none;
-  padding:8px 2px;min-height:40px;display:inline-flex;align-items:center}
-.rick-foot a:hover{text-decoration:underline}
+.rick-controls{display:inline-flex;gap:10px;align-items:center}
+.rick-toggle{border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);
+  font-weight:800;font-size:14px;padding:10px 20px;border-radius:999px;min-height:44px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.rick-toggle:hover{background:rgba(255,255,255,.12);border-color:rgba(255,122,89,.55);transform:translateY(-2px)}
+.rick-toggle:active{transform:scale(.96)}
 @media(max-width:560px){.rick-card{padding:22px 16px 18px}.rick-btn{font-size:13px}}
 @media(prefers-reduced-motion:reduce){
   .sticker.egg-spin,main.egg-jelly,.egg-press-ring{animation:none}
@@ -1223,7 +1231,10 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
     </div>
     <div class="rick-foot">
       <span class="mono">$ ./do-not-press --regrets=1</span>
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">not playing? YouTube ↗</a>
+      <span class="rick-controls">
+        <button class="rick-toggle" id="rickToggle" type="button"
+          aria-label="Pause the song" aria-pressed="false">❚❚ pause</button>
+      </span>
     </div>
   </div>
 </div>
@@ -2085,21 +2096,43 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   var backdrop = document.getElementById("rickBackdrop");
   var stage = document.getElementById("rickStage");
   var closeBtn = document.getElementById("rickClose");
-  if (!btn || !backdrop || !stage || !closeBtn) return;
+  var toggleBtn = document.getElementById("rickToggle");
+  if (!btn || !backdrop || !stage || !closeBtn || !toggleBtn) return;
   var revealTimer = null, lastFocus = null;
+  var frame = null, playing = false;
+
+  function setToggle(){
+    toggleBtn.textContent = playing ? "❚❚ pause" : "▶ play";
+    toggleBtn.setAttribute("aria-label", playing ? "Pause the song" : "Play the song");
+    toggleBtn.setAttribute("aria-pressed", playing ? "false" : "true");
+  }
+  function command(func){
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(JSON.stringify({
+      event: "command", func: func, args: []
+    }), "https://www.youtube-nocookie.com");
+  }
 
   function openRick(){
     lastFocus = document.activeElement;
     backdrop.hidden = false;
     document.body.style.overflow = "hidden";
-    /* Create the player right now, inside the gesture, sound on. */
-    var frame = document.createElement("iframe");
+    /* Create the player right now, inside the gesture, sound on.
+       Locked down so nothing is clickable: no YouTube controls,
+       branding, annotations, keyboard or fullscreen — and CSS gives
+       the iframe pointer-events:none, so taps land on our card and
+       do nothing. Pause/play is our own button via postMessage. */
+    frame = document.createElement("iframe");
     frame.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" +
-      "?autoplay=1&mute=0&playsinline=1&controls=1&rel=0&start=43";
+      "?autoplay=1&mute=0&playsinline=1&start=43&controls=0" +
+      "&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&rel=0&enablejsapi=1";
     frame.title = "Rick Astley — Never Gonna Give You Up";
-    frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
+    frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = false;
+    frame.setAttribute("tabindex", "-1");
     frame.referrerPolicy = "strict-origin-when-cross-origin";
+    playing = true;
+    setToggle();
     var loading = document.createElement("div");
     loading.className = "rick-loading";
     loading.setAttribute("role", "status");
@@ -2128,12 +2161,22 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
     clearTimeout(revealTimer);
     backdrop.classList.remove("open");
     stage.innerHTML = ""; /* removing the iframe stops the music */
+    frame = null;
+    playing = false;
+    setToggle();
     document.body.style.overflow = "";
     setTimeout(function(){ backdrop.hidden = true; }, reduced ? 0 : 360);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   btn.addEventListener("click", openRick);
   closeBtn.addEventListener("click", closeRick);
+  toggleBtn.addEventListener("click", function(){
+    if (!frame) return;
+    playing = !playing;
+    command(playing ? "playVideo" : "pauseVideo");
+    setToggle();
+    if (navigator.vibrate) navigator.vibrate(20);
+  });
   backdrop.addEventListener("click", function(e){
     if (e.target === backdrop) closeRick();
   });
