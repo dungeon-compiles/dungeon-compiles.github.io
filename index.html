@@ -4,25 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Hemant Bhalsing's personal corner of the internet — data analysis, AI tinkering, self-hosted tech, automation, movies and writing, from Pune.">
+<link rel="canonical" href="https://dungeon-compiles.github.io/">
+<!-- Share preview: when this link is pasted into WhatsApp, Telegram, X, etc. -->
+<meta property="og:site_name" content="Hemant Bhalsing">
 <meta property="og:title" content="Hemant Bhalsing — data, tech &amp; tinkering">
-<meta property="og:description" content="A very personal website: the tools, experiments and obsessions of a curious builder in Pune.">
+<meta property="og:description" content="I tinker with data. Constantly. A very personal website: the tools, experiments and obsessions of a curious builder in Pune.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1210'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='%23c6f16d' text-anchor='middle'%3Eh%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://dungeon-compiles.github.io/">
+<meta property="og:image" content="https://dungeon-compiles.github.io/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hemant Bhalsing — I tinker with data. Constantly. Data analysis, AI tinkering and self-hosted tech, from Pune.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hemant Bhalsing — data, tech &amp; tinkering">
+<meta name="twitter:description" content="I tinker with data. Constantly. A very personal website: the tools, experiments and obsessions of a curious builder in Pune.">
+<meta name="twitter:image" content="https://dungeon-compiles.github.io/assets/og-card.png">
+<meta name="twitter:image:alt" content="Hemant Bhalsing — I tinker with data. Constantly. Data analysis, AI tinkering and self-hosted tech, from Pune.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiNjNmYxNmQiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMDAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aDwvdGV4dD48L3N2Zz4K" type="image/svg+xml">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABGUlEQVR42mNkwAKOfcz9z0ADYMU/mRFdjJEeFuNzCBO9LUe3i4nelqM7golhgAHjQPgeGQx4CAwtByybcpnBTXExg5viYobW3MOjUTA8HMBCieYPb38wTG86zXBy31MGdg5mBj1zcYaMWlMGYXFO2jvg84efDAXBOxiePfzMwMDAwPDty2+Gg1sfMjx98Jlh6iYvBkYmRtpGwbkjzxnMnaQZ1pwLY2hd4MzAwgIx6s7VdwzXL7yhfRoQFudkSKs2YeATZGcwtZdikFPlh8vBQoWmDlDWEmJgZkYEMxcPK5z949sf2juAk5sV1SAi43y0HBh1wGiDZNQBg88B2LpL9AJW/JMZB0cUDEQowOxkwtdzpUfnlHGgu+cAiX9Xwo3t/FQAAAAASUVORK5CYII=" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <title>Hemant Bhalsing — data, tech &amp; tinkering</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Gabarito:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c1210; --bg2:#0f1714; --panel:#131d19; --panel2:#18241f;
-  --ink:#eef3e6; --muted:#a9b4a4; --faint:#75816f;
+  --bg:#000000; --bg2:#050505; --panel:#101010; --panel2:#1a1a1a;
+  --ink:#f7f7f7; --muted:#c2c2c2; --faint:#969696;
   --lime:#c6f16d; --lime-ink:#1a2a08; --coral:#ff7a59; --sky:#6ed3df; --amber:#ffc24b; --violet:#a78bfa;
-  --line:rgba(238,243,230,.10); --line2:rgba(238,243,230,.18);
+  --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.24);
   --radius:24px; --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip;background:#000;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Gabarito",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.65;
   -webkit-font-smoothing:antialiased;overflow-x:clip;
@@ -42,9 +59,9 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Gabarito",sans-serif;line-height:1.0
   radial-gradient(900px 560px at 88% -8%,rgba(198,241,109,.13),transparent 60%),
   radial-gradient(820px 540px at -12% 30%,rgba(110,211,223,.10),transparent 60%),
   radial-gradient(760px 560px at 62% 112%,rgba(255,122,89,.08),transparent 60%),
-  linear-gradient(180deg,#0d1411,#0c1210 45%,#0a0f0d)}
+  linear-gradient(180deg,#060606,#000000 45%,#000000)}
 .ambient::after{content:"";position:absolute;inset:0;
-  background-image:radial-gradient(rgba(238,243,230,.13) 1px,transparent 1.4px);
+  background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);
   background-size:26px 26px;
   -webkit-mask-image:radial-gradient(ellipse 95% 62% at 50% 0%,#000 25%,transparent 78%);
           mask-image:radial-gradient(ellipse 95% 62% at 50% 0%,#000 25%,transparent 78%)}
@@ -59,7 +76,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Gabarito",sans-serif;line-height:1.0
 /* nav */
 header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;
   transition:background .35s,border-color .35s}
-header.scrolled{background:rgba(12,18,16,.76);backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:var(--line)}
+header.scrolled{background:rgba(0,0,0,.82);backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:var(--line)}
 .nav{display:flex;align-items:center;gap:26px;height:68px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
 .brand .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
@@ -70,7 +87,7 @@ header.scrolled{background:rgba(12,18,16,.76);backdrop-filter:blur(16px) saturat
 .nav nav{margin-left:auto;display:flex;gap:4px}
 .nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;
   min-height:40px;display:inline-flex;align-items:center;transition:color .25s,background .25s}
-.nav nav a:hover{color:var(--ink);background:rgba(238,243,230,.07)}
+.nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .nav .where{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);
   border:1px solid var(--line2);padding:8px 14px;border-radius:999px;white-space:nowrap}
 .nav .where b{color:var(--lime);font-weight:600}
@@ -84,8 +101,8 @@ header.scrolled{background:rgba(12,18,16,.76);backdrop-filter:blur(16px) saturat
 .btn:hover .arr{transform:translate(3px,-3px)}
 .btn-primary{background:var(--lime);color:var(--lime-ink);box-shadow:0 10px 34px rgba(198,241,109,.22)}
 .btn-primary:hover{box-shadow:0 16px 44px rgba(198,241,109,.34)}
-.btn-ghost{background:rgba(238,243,230,.04);color:var(--ink);border-color:var(--line2)}
-.btn-ghost:hover{background:rgba(238,243,230,.09);border-color:rgba(238,243,230,.3)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}
 
 /* hero */
 .hero{padding:156px 0 70px;position:relative}
@@ -118,8 +135,8 @@ header.scrolled{background:rgba(12,18,16,.76);backdrop-filter:blur(16px) saturat
 /* workbench / terminal */
 .bench{position:relative}
 .bench-card{position:relative;border:1px solid var(--line2);border-radius:26px;overflow:hidden;
-  background:linear-gradient(165deg,rgba(24,36,31,.94),rgba(13,20,17,.96));
-  box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(238,243,230,.08);
+  background:linear-gradient(165deg,rgba(28,28,28,.94),rgba(9,9,9,.96));
+  box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
   transform-style:preserve-3d;transition:transform .5s var(--ease)}
 .bench-head{display:flex;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .bench-head i{width:11px;height:11px;border-radius:50%}
@@ -139,11 +156,11 @@ header.scrolled{background:rgba(12,18,16,.76);backdrop-filter:blur(16px) saturat
 @keyframes blink{50%{opacity:0}}
 .bench-foot{display:flex;flex-wrap:wrap;gap:9px;padding:16px 20px 22px;border-top:1px dashed var(--line)}
 .bench-foot span{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);
-  padding:6px 12px;border-radius:999px;background:rgba(12,18,16,.4)}
+  padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.4)}
 .bench-foot span b{color:var(--ink)}
 .sticker{position:absolute;z-index:3;padding:10px 16px;border-radius:13px;font-weight:800;font-size:14px;
   box-shadow:0 18px 40px rgba(0,0,0,.45);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
-  border:2px solid rgba(12,18,16,.85)}
+  border:2px solid rgba(0,0,0,.85)}
 .sticker:active{cursor:grabbing}
 .sticker small{display:block;font-weight:600;font-size:11px;opacity:.75}
 .st-a{top:-26px;right:26px;background:var(--amber);color:#3a2703;transform:rotate(4deg)}
@@ -153,6 +170,90 @@ header.scrolled{background:rgba(12,18,16,.76);backdrop-filter:blur(16px) saturat
 @media(max-width:560px){.st-a{right:8px;top:-22px}.st-b{left:6px;bottom:-20px}.st-c{display:none}
   .sticker{padding:8px 13px;font-size:12.5px}.term{font-size:13px;padding:20px 18px 8px}}
 
+/* portrait polaroid */
+.identity{display:flex;align-items:center;gap:26px;margin-bottom:30px}
+.portrait-frame{position:relative;flex:none;width:148px;padding:10px 10px 8px;border-radius:22px;
+  background:#f7f7f7;color:#000000;transform:rotate(-4deg);
+  box-shadow:0 28px 60px rgba(0,0,0,.48);transition:transform .55s var(--ease)}
+.portrait-frame{animation:polaroidBob 5s ease-in-out infinite}
+@keyframes polaroidBob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.portrait-frame:hover{transform:rotate(-1deg) translateY(-5px)}
+.portrait-frame::after{content:"";position:absolute;top:-13px;left:50%;width:74px;height:24px;
+  transform:translateX(-50%) rotate(2deg);border-radius:3px;
+  background:rgba(255,194,75,.82);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.portrait-art{position:relative;aspect-ratio:1;border-radius:15px;overflow:hidden;
+  border:1px solid rgba(0,0,0,.16);
+  background:
+    radial-gradient(circle at 86% 13%,var(--lime) 0 14%,transparent 14.5%),
+    radial-gradient(circle at 7% 94%,var(--sky) 0 9%,transparent 9.5%),
+    radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px),
+    linear-gradient(160deg,#1c1c1c,#050505);
+  background-size:auto,auto,18px 18px,auto;
+  display:flex;flex-direction:column;justify-content:space-between;padding:13px}
+.portrait-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait-tag{align-self:flex-start;background:var(--amber);color:#3a2703;font-family:"JetBrains Mono",monospace;
+  font-size:10px;font-weight:600;letter-spacing:.08em;padding:5px 8px;border-radius:7px;position:relative;z-index:1;white-space:nowrap}
+.portrait-mono{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:58px;line-height:.9;
+  letter-spacing:-.04em;color:var(--ink);position:relative;z-index:1}
+.portrait-sub{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.06em;color:var(--lime);
+  position:relative;z-index:1;align-self:flex-end;background:rgba(0,0,0,.82);
+  padding:4px 7px;border-radius:6px;white-space:nowrap}
+.portrait-caption{padding:9px 3px 2px;line-height:1.25}
+.portrait-caption b{display:block;font-size:14.5px;letter-spacing:-.01em}
+.portrait-caption span{display:block;font-family:"Caveat",cursive;font-size:19px;color:#4d4d4d;transform:rotate(-1deg)}
+.identity-copy{min-width:0}
+.identity-copy .hello{margin-bottom:8px}
+.identity-copy p{margin:0;color:var(--muted);font-size:15.5px;max-width:30ch}
+.identity-copy p strong{color:var(--ink)}
+.identity-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.identity-meta span{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--muted);
+  border:1px solid var(--line2);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.04)}
+.identity-meta span b{color:var(--lime);font-weight:600}
+@media(max-width:560px){
+  .identity{gap:18px;margin-bottom:24px;align-items:flex-start}
+  .portrait-frame{width:112px;padding:8px 8px 6px;border-radius:18px}
+  .portrait-mono{font-size:42px}.portrait-art{padding:10px;border-radius:12px}
+  .portrait-tag{font-size:8.5px;padding:4px 6px}.portrait-sub{font-size:8.5px}
+  .portrait-caption b{font-size:12.5px}.portrait-caption span{font-size:16px}
+  .identity-copy p{font-size:14.5px}
+}
+
+/* now */
+.now-board{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:20px;align-items:stretch}
+@media(max-width:900px){.now-board{grid-template-columns:minmax(0,1fr)}}
+.now-intro{position:relative;border:1px solid rgba(198,241,109,.35);border-radius:26px;padding:34px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(198,241,109,.13),rgba(9,9,9,.92) 58%)}
+.now-intro::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 72%);mask-image:linear-gradient(180deg,#000,transparent 72%)}
+.now-date{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--lime-ink);
+  background:var(--lime);padding:8px 14px;border-radius:999px;transform:rotate(-1.5deg)}
+.now-intro h3{position:relative;z-index:1;font-size:clamp(28px,4vw,40px);font-weight:800;margin-top:24px;max-width:12ch}
+.now-intro p{position:relative;z-index:1;color:var(--muted);margin:16px 0 0;font-size:16px;max-width:38ch}
+.now-intro .hand{position:relative;z-index:1;display:block;margin-top:26px;font-size:26px;color:var(--amber);
+  font-weight:700;transform:rotate(-1.5deg)}
+.now-list{border:1px solid var(--line2);border-radius:26px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(28,28,28,.72),rgba(9,9,9,.9))}
+.now-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 20px;align-items:start;
+  padding:26px 30px;border-bottom:1px solid var(--line);transition:background .3s}
+.now-row:last-child{border-bottom:0}
+.now-row:hover{background:rgba(255,255,255,.035)}
+.now-num{font-family:"JetBrains Mono",monospace;color:var(--faint);font-size:13px;font-weight:600;padding-top:5px}
+.now-row h3{font-size:20px;font-weight:800}
+.now-row p{color:var(--muted);margin:6px 0 0;font-size:15px;max-width:58ch}
+.now-tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap;margin-top:3px}
+.now-tag.building{color:var(--lime);border:1px solid rgba(198,241,109,.45);background:rgba(198,241,109,.07)}
+.now-tag.learning{color:var(--violet);border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.08)}
+.now-tag.running{color:var(--sky);border:1px solid rgba(110,211,223,.45);background:rgba(110,211,223,.07)}
+.now-tag.exploring{color:var(--amber);border:1px solid rgba(255,194,75,.45);background:rgba(255,194,75,.07)}
+@media(max-width:640px){
+  .now-intro{padding:26px 22px}
+  .now-row{grid-template-columns:auto minmax(0,1fr);padding:22px 20px}
+  .now-row .now-tag{grid-column:2;justify-self:start}
+}
+
 /* marquee */
 .marquee{overflow:hidden;padding:44px 0 4px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
@@ -160,7 +261,7 @@ header.scrolled{background:rgba(12,18,16,.76);backdrop-filter:blur(16px) saturat
 .marquee .track{display:flex;width:max-content;animation:scrollX 32s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .marquee span{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(20px,3vw,30px);
-  color:rgba(238,243,230,.32);white-space:nowrap;padding-right:20px;display:inline-flex;align-items:center;gap:20px}
+  color:rgba(255,255,255,.42);white-space:nowrap;padding-right:20px;display:inline-flex;align-items:center;gap:20px}
 .marquee span::after{content:"✦";color:var(--lime);font-size:.6em}
 @keyframes scrollX{to{transform:translateX(-50%)}}
 
@@ -178,11 +279,11 @@ section{padding:100px 0 8px}
 /* obsessions bento */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .card{position:relative;border:1px solid var(--line2);border-radius:26px;padding:32px;overflow:hidden;
-  background:linear-gradient(165deg,rgba(24,36,31,.78),rgba(13,20,17,.9));
+  background:linear-gradient(165deg,rgba(28,28,28,.78),rgba(9,9,9,.9));
   transition:transform .5s var(--ease),border-color .4s}
 .card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none;
   background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),var(--glowc,rgba(198,241,109,.11)),transparent 65%)}
-.card:hover{transform:translateY(-6px) rotate(-.3deg);border-color:rgba(238,243,230,.3)}
+.card:hover{transform:translateY(-6px) rotate(-.3deg);border-color:rgba(255,255,255,.3)}
 .card:hover::before{opacity:1}
 .span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}
 @media(max-width:980px){.span3,.span4{grid-column:span 6}.span2{grid-column:span 3}}
@@ -196,7 +297,7 @@ section{padding:100px 0 8px}
 .card p strong{color:var(--ink)}
 .card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative}
 .card .tags span{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);
-  padding:6px 12px;border-radius:999px;background:rgba(12,18,16,.4)}
+  padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.4)}
 .card .hand-note{position:absolute;top:22px;right:24px;font-family:"Caveat",cursive;font-size:21px;
   color:var(--amber);transform:rotate(3deg);font-weight:700}
 .mini-bars{display:flex;align-items:flex-end;gap:8px;height:64px;margin-top:26px}
@@ -205,14 +306,14 @@ section{padding:100px 0 8px}
 .in .mini-bars i{transform:scaleY(1)}
 .nodes{margin-top:26px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
 .nodes span{border:1px solid var(--line2);border-radius:11px;padding:8px 13px;font-size:13px;font-weight:700;
-  background:rgba(238,243,230,.04)}
+  background:rgba(255,255,255,.04)}
 .nodes i{flex:0 0 26px;height:2px;background:repeating-linear-gradient(90deg,var(--sky) 0 5px,transparent 5px 10px);
   animation:dashmove 1.2s linear infinite}
 @keyframes dashmove{to{background-position:10px 0}}
 
 /* toolbox */
 .filters{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--line2);border-radius:999px;
-  background:rgba(238,243,230,.03);flex-wrap:wrap}
+  background:rgba(255,255,255,.03);flex-wrap:wrap}
 .filters button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;
   padding:11px 20px;border-radius:999px;min-height:46px;transition:background .3s,color .3s}
 .filters button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink)}
@@ -220,7 +321,7 @@ section{padding:100px 0 8px}
 @media(max-width:640px){.filters{display:flex}.filters button{flex:1;padding:11px 6px;font-size:14px}}
 .tool-wall{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .tool{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:16px;
-  border:1px solid var(--line2);background:linear-gradient(160deg,rgba(24,36,31,.85),rgba(13,20,17,.9));
+  border:1px solid var(--line2);background:linear-gradient(160deg,rgba(28,28,28,.85),rgba(9,9,9,.9));
   font-weight:800;font-size:15.5px;transition:opacity .4s,transform .45s var(--ease),border-color .3s}
 .tool .dot{width:9px;height:9px;border-radius:3px;flex:none;transform:rotate(45deg)}
 .tool small{color:var(--faint);font-weight:600;font-size:12px}
@@ -235,7 +336,7 @@ section{padding:100px 0 8px}
 .play-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px}
 @media(max-width:980px){.play-grid{grid-template-columns:minmax(0,1fr)}}
 .play{border:1px solid var(--line2);border-radius:26px;padding:32px;position:relative;overflow:hidden;
-  background:linear-gradient(165deg,rgba(24,36,31,.82),rgba(13,20,17,.92))}
+  background:linear-gradient(165deg,rgba(28,28,28,.82),rgba(9,9,9,.92))}
 @media(max-width:640px){.play{padding:26px 20px}}
 .play h3{font-size:clamp(23px,3vw,29px);font-weight:800}
 .play>p{color:var(--muted);margin:12px 0 0;font-size:15.5px;max-width:50ch}
@@ -246,9 +347,9 @@ section{padding:100px 0 8px}
     transform:rotate(2deg);transform-origin:100% 50%;margin:0 2px 16px}
 }
 #chartCanvas{width:100%;height:250px;display:block;margin-top:24px;border:1px solid var(--line);
-  border-radius:18px;background:rgba(12,18,16,.55)}
+  border-radius:18px;background:rgba(0,0,0,.55)}
 .chart-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.chip-btn{border:1px solid var(--line2);background:rgba(12,18,16,.4);color:var(--muted);font-weight:800;
+.chip-btn{border:1px solid var(--line2);background:rgba(0,0,0,.4);color:var(--muted);font-weight:800;
   font-size:14.5px;padding:11px 20px;border-radius:999px;min-height:46px;transition:all .3s var(--ease)}
 .chip-btn:hover{color:var(--ink);transform:translateY(-2px)}
 .chip-btn[aria-pressed="true"]{background:var(--sky);color:#06333a;border-color:var(--sky)}
@@ -268,11 +369,11 @@ section{padding:100px 0 8px}
 
 /* lab bench list */
 .lab{border:1px solid var(--line2);border-radius:26px;overflow:hidden;
-  background:linear-gradient(165deg,rgba(24,36,31,.72),rgba(13,20,17,.9))}
+  background:linear-gradient(165deg,rgba(28,28,28,.72),rgba(9,9,9,.9))}
 .lab-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 26px;align-items:center;
   padding:26px 32px;border-bottom:1px solid var(--line);transition:background .3s}
 .lab-row:last-child{border-bottom:0}
-.lab-row:hover{background:rgba(238,243,230,.035)}
+.lab-row:hover{background:rgba(255,255,255,.035)}
 .lab-row h3{font-size:20px;font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .lab-row p{color:var(--muted);margin:6px 0 0;font-size:15px;max-width:64ch}
 .status{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
@@ -297,7 +398,7 @@ section{padding:100px 0 8px}
 .principles b{display:block;font-size:17px}
 .principles span{color:var(--muted);font-size:15px}
 .pune-card{border:1px solid var(--line2);border-radius:26px;padding:8px 28px;
-  background:linear-gradient(165deg,rgba(24,36,31,.8),rgba(13,20,17,.9));position:relative;overflow:hidden}
+  background:linear-gradient(165deg,rgba(28,28,28,.8),rgba(9,9,9,.9));position:relative;overflow:hidden}
 .pune-card::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,194,75,.13),transparent 65%);top:-170px;right:-110px;pointer-events:none}
 .fact{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);
@@ -320,7 +421,7 @@ section{padding:100px 0 8px}
   max-width:860px;margin:46px auto 0;text-align:left}
 @media(max-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
 .contact-card{position:relative;border:1px solid var(--line2);border-radius:26px;padding:30px;
-  background:linear-gradient(165deg,rgba(24,36,31,.85),rgba(13,20,17,.92));overflow:hidden;
+  background:linear-gradient(165deg,rgba(28,28,28,.85),rgba(9,9,9,.92));overflow:hidden;
   transition:transform .5s var(--ease),border-color .4s}
 a.contact-card{display:block;text-decoration:none}
 a.contact-card:hover{transform:translateY(-6px) rotate(-.3deg);border-color:rgba(198,241,109,.5)}
@@ -337,7 +438,7 @@ a.contact-card:hover .ic{transform:rotate(5deg) scale(1.08)}
   font-size:14.5px;color:var(--ink)}
 .contact-card .go .arr{transition:transform .35s var(--ease)}
 a.contact-card:hover .go .arr{transform:translate(3px,-3px)}
-.copy-btn{margin-top:18px;border:1px solid var(--line2);background:rgba(12,18,16,.4);color:var(--muted);
+.copy-btn{margin-top:18px;border:1px solid var(--line2);background:rgba(0,0,0,.4);color:var(--muted);
   font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;min-height:44px;
   transition:color .3s,border-color .3s,transform .3s var(--ease)}
 .copy-btn:hover{color:var(--ink);border-color:rgba(198,241,109,.5);transform:translateY(-2px)}
@@ -356,6 +457,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
   .marquee .track{animation:none}
   .in .mini-bars i{transform:scaleY(1)}
   .cursor{animation:none}
+  .portrait-frame{animation:none}
 }
 </style>
 </head>
@@ -372,6 +474,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
       <span>hemant<small>data · tech · tinkering</small></span>
     </a>
     <nav aria-label="Sections">
+      <a href="#now">Now</a>
       <a href="#obsessions">Obsessions</a>
       <a href="#toolbox">Toolbox</a>
       <a href="#playground">Playground</a>
@@ -389,7 +492,28 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="hello fade-in">hey, I'm Hemant —</span>
+          <div class="identity fade-in">
+            <figure class="portrait-frame" style="margin:0">
+              <div class="portrait-art" aria-hidden="true">
+                <span class="portrait-tag">PUNE · INDIA</span>
+                <span class="portrait-mono">HB</span>
+                <span class="portrait-sub">tinkering ✦</span>
+              </div>
+              <figcaption class="portrait-caption">
+                <b>Hemant Bhalsing</b>
+                <span>that's me — in letters!</span>
+              </figcaption>
+            </figure>
+            <div class="identity-copy">
+              <span class="hello">hey, I'm Hemant —</span>
+              <p><strong>Curious builder in Pune.</strong> Data by day, experiments by night,
+                and a workbench that never quite gets tidied.</p>
+              <div class="identity-meta" aria-label="At a glance">
+                <span><b>●</b> Pune, India</span>
+                <span>now · Dec 2026</span>
+              </div>
+            </div>
+          </div>
           <h1>
             <span class="line"><span>I tinker with</span></span>
             <span class="line"><span><span class="rotator" aria-live="off"><span class="word" id="rotWord">data.</span></span></span></span>
@@ -403,7 +527,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
             <a class="btn btn-ghost magnetic" href="#playground">Play with something</a>
           </div>
           <p class="hero-note fade-in d4"><span class="pulse-dot"></span>
-            Currently: exploring local AI models &amp; automating anything that repeats twice.</p>
+            <span>Currently: exploring local AI models &amp; automating anything that repeats twice.
+            <a href="#now" style="color:var(--lime);text-decoration:none">See what's on now ↓</a></span></p>
         </div>
 
         <div class="bench fade-in d3">
@@ -436,11 +561,74 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
     </div>
   </div>
 
+  <!-- NOW — update this section whenever life moves on.
+       To refresh: change the date in .now-date and edit the four .now-row items. That's it. -->
+  <section id="now">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">01 — Now</div><h2>What I'm up to <em>right now.</em></h2></div>
+        <p>A snapshot of the bench this month — the projects, experiments and
+          learning curves currently taking up my evenings.</p>
+      </div>
+      <div class="now-board">
+        <div class="now-intro reveal">
+          <span class="now-date">● Updated · December 2026</span>
+          <h3>December, from the workbench.</h3>
+          <p>End of the year, same curiosity: making data behave, running AI on my own
+            machine, keeping my little home cloud humming, and helping local
+            businesses get found online.</p>
+          <span class="hand">— check back, this page moves →</span>
+        </div>
+        <div class="now-list reveal">
+          <article class="now-row">
+            <span class="now-num">01</span>
+            <div>
+              <h3>Automating data, properly</h3>
+              <p>Restructuring my reporting automations into clean, modular pieces —
+                source data in, trustworthy consolidated tables out, and no manual
+                copy-paste in between. Logic first, then let the machine run it.</p>
+            </div>
+            <span class="now-tag building">Building</span>
+          </article>
+          <article class="now-row">
+            <span class="now-num">02</span>
+            <div>
+              <h3>Local AI models</h3>
+              <p>Exploring free, open-source AI that runs on my own machine — what it
+                can do, where it breaks, and how to wire it into everyday
+                workflows. No cloud required.</p>
+            </div>
+            <span class="now-tag learning">Learning</span>
+          </article>
+          <article class="now-row">
+            <span class="now-num">03</span>
+            <div>
+              <h3>My self-hosted stack</h3>
+              <p>Docker containers behind a private Tailscale network — including my
+                own password vault. Quietly running, occasionally puzzling, always mine.</p>
+            </div>
+            <span class="now-tag running">Running</span>
+          </article>
+          <article class="now-row">
+            <span class="now-num">04</span>
+            <div>
+              <h3>Websites for local businesses</h3>
+              <p>Building simple one-page websites and Google profiles for Pune
+                businesses that deserve to be found — fast, honest pages that turn
+                searches into phone calls.</p>
+            </div>
+            <span class="now-tag exploring">Exploring</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- OBSESSIONS -->
   <section id="obsessions">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><div class="kicker">01 — Obsessions</div><h2>Things I can't <em>leave alone.</em></h2></div>
+        <div><div class="kicker">02 — Obsessions</div><h2>Things I can't <em>leave alone.</em></h2></div>
         <p>Six rabbit holes I happily fall into, over and over. Hover them — they don't bite.</p>
       </div>
       <div class="bento">
@@ -467,8 +655,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
           <h3>AI tools &amp; local models</h3>
           <p>I'm fascinated by what AI can actually <strong>do</strong> — practical workflows, not hype. Especially
             free, open-source and <strong>locally hosted models</strong> I can run, break, and understand myself:
-            local image generation, face tools like FaceFusion, realistic photo editing.</p>
-          <div class="tags"><span>FaceFusion</span><span>Local LLMs</span><span>AI image editing</span><span>AI workflows</span></div>
+            open models running on my own hardware, and workflows that save real time.</p>
+          <div class="tags"><span>Local LLMs</span><span>Open-source models</span><span>AI workflows</span><span>Prompt craft</span></div>
         </article>
 
         <article class="card span2 reveal" style="--icbg:rgba(110,211,223,.13);--icc:var(--sky);--glowc:rgba(110,211,223,.12)">
@@ -521,7 +709,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
   <section id="toolbox">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><div class="kicker">02 — Toolbox</div><h2>Tools I reach for <em>without thinking.</em></h2></div>
+        <div><div class="kicker">03 — Toolbox</div><h2>Tools I reach for <em>without thinking.</em></h2></div>
         <p>Filter by mood. Every one of these has earned its place by solving a real problem for me.</p>
       </div>
       <div class="reveal">
@@ -547,7 +735,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
   <section id="playground">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><div class="kicker">03 — Playground</div><h2>Don't just read. <em>Poke something.</em></h2></div>
+        <div><div class="kicker">04 — Playground</div><h2>Don't just read. <em>Poke something.</em></h2></div>
         <p>Two little toys that sum me up: one turns randomness into charts, the other decides my evening.</p>
       </div>
       <div class="play-grid">
@@ -589,23 +777,24 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
   <section id="lab">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><div class="kicker">04 — Lab bench</div><h2>Currently on the bench.</h2></div>
+        <div><div class="kicker">05 — Lab bench</div><h2>Currently on the bench.</h2></div>
         <p>Live experiments, half-finished setups, and systems that quietly run my digital life.</p>
       </div>
       <div class="lab reveal">
         <div class="lab-row">
           <div>
-            <h3>Local AI image generation</h3>
-            <p>Running open image models on my own machine — chasing realistic results while keeping
-              faces, expressions and poses exactly as they should be.</p>
+            <h3>Local AI models</h3>
+            <p>Running open models on my own machine — seeing what they can do,
+              where they break, and how they fit into everyday workflows.</p>
           </div>
           <span class="status exploring">Exploring</span>
         </div>
         <div class="lab-row">
           <div>
-            <h3>FaceFusion &amp; photo editing</h3>
-            <p>Testing what open-source face tools can do, and crafting prompts that get AI image
-              editors to behave — detailed, ready-to-use, repeatable.</p>
+            <h3>Prompt craft &amp; AI workflows</h3>
+            <p>Crafting detailed, ready-to-use prompts and wiring AI into
+              repeatable workflows — small wording changes, surprisingly
+              different results.</p>
           </div>
           <span class="status exploring">Exploring</span>
         </div>
@@ -641,7 +830,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
   <section id="notes">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><div class="kicker">05 — Notes to self</div><h2>How my brain <em>is wired.</em></h2></div>
+        <div><div class="kicker">06 — Notes to self</div><h2>How my brain <em>is wired.</em></h2></div>
         <p>The principles behind every project on this page — personal or otherwise.</p>
       </div>
       <div class="split">
@@ -901,8 +1090,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
     ["WordPress","code","sites, shipped fast"], ["JavaScript","code","the web's native tongue"],
     ["Docker","systems","apps in neat boxes"], ["Tailscale","systems","my private network"],
     ["Vaultwarden","systems","passwords, self-hosted"], ["PowerShell","systems","Windows, scripted"],
-    ["Windows","systems","tweaked to taste"], ["Local AI models","creative","generation on my own machine"],
-    ["FaceFusion","creative","face tools, explored"], ["AI photo editing","creative","realism, carefully"], ["Writing","creative","ideas into words"]
+    ["Windows","systems","tweaked to taste"], ["Local AI models","creative","running on my own machine"],
+    ["Prompt craft","creative","words that steer models"], ["Storytelling","creative","ideas with a pulse"], ["Writing","creative","ideas into words"]
   ];
   var catColor = {data:"var(--lime)", code:"var(--sky)", systems:"var(--amber)", creative:"var(--coral)"};
   var wall = document.getElementById("toolWall");
@@ -958,7 +1147,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     var pad = 26, iw = w - pad * 2, ih = h - pad * 2;
-    ctx.strokeStyle = "rgba(238,243,230,.08)";
+    ctx.strokeStyle = "rgba(255,255,255,.08)";
     ctx.lineWidth = 1;
     for (var g = 0; g <= 4; g++){
       var gy = pad + ih * g / 4;
@@ -1014,7 +1203,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
         ctx.arc(sx, sy, 7, 0, Math.PI * 2);
         ctx.fillStyle = palette[s % palette.length];
         ctx.globalAlpha = .88; ctx.fill(); ctx.globalAlpha = 1;
-        ctx.strokeStyle = "rgba(12,18,16,.6)"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 2; ctx.stroke();
       }
     }
   }
@@ -1059,13 +1248,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px}
 
   /* tonight's tinker */
   var ideas = [
-    ["Generate a portrait series with a local AI model", "Realistic light, zero cloud. Compare seeds like a scientist."],
+    ["Run a local AI model and see what it can do", "Zero cloud, all curiosity. Compare settings like a scientist."],
     ["Automate one boring spreadsheet task", "If it repeats, it gets a macro. Future-you sends thanks."],
     ["Check on the Docker stack", "Update a container, tidy the compose files, feel unreasonably satisfied."],
     ["Tweak the TV with webOS Homebrew", "One more setting the manual never mentioned."],
     ["Build a tiny dashboard from random data", "No stakeholders, no deadlines — just charts for the joy of charts."],
     ["Tidy up the home-lab notes", "Document one setup properly. Future-you will be grateful."],
-    ["Refine an AI photo-edit prompt", "Preserve the face, change the world around it. Precision is the art."],
+    ["Refine a prompt for a local AI model", "Small wording changes, surprisingly different answers. Precision is the art."],
     ["Write something — anything", "A note, a post, a page of ideas. Words are tinkering too."],
     ["Test a new open-source AI tool", "Free, local, and probably held together by community magic."],
     ["Plan an IMAX movie outing", "Biggest screen available. Popcorn is non-negotiable."],
