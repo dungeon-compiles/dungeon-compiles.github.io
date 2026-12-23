@@ -6,7 +6,71 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Hemant Bhalsing's personal corner of the internet — data analysis, AI tinkering, self-hosted tech, automation, movies and writing, from Pune.">
+<meta name="author" content="Hemant Bhalsing">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://dungeon-compiles.github.io/">
+<!-- Installable (PWA): manifest + icons live in assets/ so they travel with the page.
+     The service worker must sit at the site root (/sw.js) to control this page;
+     assets/sw.js is the ready-to-deploy source for that root file (same for
+     assets/robots.txt and assets/sitemap.xml). Registration below only runs on
+     the live domain, where the root copy sits next to index.html. -->
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzAwMDAwMCIsImNhdGVnb3JpZXMiOlsicGVyc29uYWxpemF0aW9uIiwicHJvZHVjdGl2aXR5Il0sImRlc2NyaXB0aW9uIjoiSGVtYW50IEJoYWxzaW5nJ3MgcGVyc29uYWwgY29ybmVyIG9mIHRoZSBpbnRlcm5ldCDigJQgZGF0YSBhbmFseXNpcywgQUkgdGlua2VyaW5nLCBzZWxmLWhvc3RlZCB0ZWNoLCBhdXRvbWF0aW9uLCBtb3ZpZXMgYW5kIHdyaXRpbmcsIGZyb20gUHVuZS4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE4MHgxODAiLCJzcmMiOiJhcHBsZS10b3VjaC1pY29uLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImlkIjoiLi4vIiwibGFuZyI6ImVuIiwibmFtZSI6IkhlbWFudCBCaGFsc2luZyDigJQgZGF0YSwgdGVjaCAmIHRpbmtlcmluZyIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQtcHJpbWFyeSIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkhlbWFudCIsInNob3J0Y3V0cyI6W3siZGVzY3JpcHRpb24iOiJQb2tlIHRoZSBkYXRhIGRvb2RsZSBtYWNoaW5lIGFuZCBzY3JhdGNoIEFsZnJlZCdzIG5vdGUiLCJpY29ucyI6W3sic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwibmFtZSI6IlBsYXlncm91bmQiLCJzaG9ydF9uYW1lIjoiUGxheWdyb3VuZCIsInVybCI6Ii4uLyNwbGF5Z3JvdW5kIn0seyJkZXNjcmlwdGlvbiI6Ik5vdGVzIGZyb20gdGhlIGJlbmNoLCBkYXRlZCIsImljb25zIjpbeyJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJuYW1lIjoiVGlua2VyaW5nIGxvZyIsInNob3J0X25hbWUiOiJMb2ciLCJ1cmwiOiIuLi8jbG9nIn1dLCJzdGFydF91cmwiOiIuLi8iLCJ0aGVtZV9jb2xvciI6IiMwMDAwMDAifQ==">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hemant">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://dungeon-compiles.github.io/#hemant",
+      "name": "Hemant Bhalsing",
+      "url": "https://dungeon-compiles.github.io/",
+      "image": "https://dungeon-compiles.github.io/assets/og-card.png",
+      "description": "Curious builder in Pune who tinkers with data, AI tools, self-hosted tech and automation.",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Pune, Maharashtra, India",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        }
+      },
+      "knowsAbout": [
+        "Data analysis",
+        "AI tools and local AI models",
+        "Automation",
+        "Self-hosted technology",
+        "Prompt craft",
+        "Writing"
+      ],
+      "sameAs": ["https://t.me/mrhb21"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dungeon-compiles.github.io/#website",
+      "url": "https://dungeon-compiles.github.io/",
+      "name": "Hemant Bhalsing — data, tech & tinkering",
+      "description": "A very personal website: the tools, experiments and obsessions of a curious builder in Pune.",
+      "inLanguage": "en",
+      "author": { "@id": "https://dungeon-compiles.github.io/#hemant" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://dungeon-compiles.github.io/#webpage",
+      "url": "https://dungeon-compiles.github.io/",
+      "name": "Hemant Bhalsing — data, tech & tinkering",
+      "isPartOf": { "@id": "https://dungeon-compiles.github.io/#website" },
+      "about": { "@id": "https://dungeon-compiles.github.io/#hemant" },
+      "primaryImageOfPage": "https://dungeon-compiles.github.io/assets/og-card.png"
+    }
+  ]
+}
+</script>
 <!-- Share preview: when this link is pasted into WhatsApp, Telegram, X, etc. -->
 <meta property="og:site_name" content="Hemant Bhalsing">
 <meta property="og:title" content="Hemant Bhalsing — data, tech &amp; tinkering">
@@ -504,11 +568,118 @@ a.contact-card:hover .go .arr{transform:translate(3px,-3px)}
   transition:color .3s,border-color .3s,transform .3s var(--ease)}
 .copy-btn:hover{color:var(--ink);border-color:rgba(198,241,109,.5);transform:translateY(-2px)}
 
-footer{border-top:1px solid var(--line);padding:36px 0 46px}
+/* bottom padding clears the fixed Ask Alfred pill so the footer
+   (and the button nobody should press) can scroll fully into view */
+footer{border-top:1px solid var(--line);padding:36px 0 122px}
 .foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
   color:var(--faint);font-size:14px;font-weight:600}
 .foot a{color:var(--muted);text-decoration:none;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
 .foot a:hover{color:var(--ink)}
+
+/* ---- decode / scramble headings ---- */
+h2 .glyph{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;
+  color:var(--lime);opacity:.8}
+h2 em .glyph{color:var(--sky)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- scratch-to-reveal: Alfred's daily note under the foil ---- */
+.scratch-play{margin-top:20px}
+.scratch-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:36px;align-items:center}
+@media(max-width:900px){.scratch-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
+.scratch-stage{position:relative;border:1.5px dashed rgba(255,194,75,.55);border-radius:18px;
+  overflow:hidden;min-height:252px;display:grid;place-items:center;
+  background:
+    radial-gradient(420px 240px at 82% 0%,rgba(255,194,75,.14),transparent 62%),
+    radial-gradient(380px 240px at 6% 108%,rgba(198,241,109,.1),transparent 62%),
+    rgba(0,0,0,.55)}
+.scratch-note{padding:38px 34px;text-align:center;max-width:46ch}
+.scratch-note .note-k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--amber);font-weight:600}
+.scratch-note .note-text{font-family:"Bricolage Grotesque",sans-serif;
+  font-size:clamp(24px,3.4vw,33px);font-weight:700;line-height:1.28;margin-top:14px}
+.scratch-note .note-sig{display:block;font-family:"Caveat",cursive;font-size:27px;
+  color:var(--amber);font-weight:700;transform:rotate(-2deg);margin-top:16px}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+  cursor:crosshair;touch-action:none;transition:opacity .65s var(--ease);
+  -webkit-tap-highlight-color:transparent}
+#scratchCanvas.cleared{opacity:0;pointer-events:none}
+.scratch-progress{margin-top:16px;color:var(--faint);font-size:13.5px;font-weight:600;
+  font-family:"JetBrains Mono",monospace}
+.scratch-progress b{color:var(--amber);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---- Ask Alfred corner ---- */
+.ask-alfred{position:fixed;right:18px;z-index:115;display:flex;flex-direction:column;
+  align-items:flex-end;gap:12px;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ask-toggle{display:inline-flex;align-items:center;gap:11px;min-height:56px;padding:9px 20px 9px 10px;
+  border-radius:999px;border:2px solid rgba(0,0,0,.85);background:#f7f7f7;color:#000;
+  font-weight:800;font-size:15.5px;transform:rotate(-1.2deg);
+  box-shadow:0 20px 48px rgba(0,0,0,.55);
+  transition:transform .35s var(--ease),box-shadow .35s}
+.ask-toggle:hover{transform:rotate(1deg) translateY(-3px);box-shadow:0 26px 56px rgba(0,0,0,.6)}
+.ask-toggle:active{transform:scale(.96)}
+.ask-toggle .a-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:var(--lime);color:var(--lime-ink);font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:800;font-size:19px;border:2px solid rgba(0,0,0,.85)}
+.ask-panel{width:min(388px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 132px));
+  display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:26px;overflow:hidden;
+  background:linear-gradient(165deg,#1d1d1d,#080808);box-shadow:0 40px 100px rgba(0,0,0,.7);
+  transform-origin:100% 100%}
+.ask-panel[hidden]{display:none}
+.ask-panel.open{animation:askPop .45s var(--ease)}
+@keyframes askPop{from{opacity:0;transform:translateY(22px) rotate(1.2deg) scale(.96)}
+  to{opacity:1;transform:none}}
+.ask-head{display:flex;align-items:center;gap:13px;padding:18px 20px 14px;
+  border-bottom:1px solid var(--line)}
+.ask-head .a-mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:#f7f7f7;color:#000;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:22px;border:2px solid rgba(0,0,0,.85);box-shadow:0 0 0 3px var(--lime);transform:rotate(-4deg)}
+.ask-head h2{font-size:21px;font-weight:800;line-height:1.15}
+.ask-head p{margin:2px 0 0;color:var(--faint);font-size:13px;font-weight:600}
+.ask-close{margin-left:auto;width:44px;height:44px;border-radius:50%;flex:none;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);
+  font-size:16px;line-height:1}
+.ask-close:hover{background:rgba(255,255,255,.12)}
+.ask-log{overflow-y:auto;padding:18px 18px 6px;display:flex;flex-direction:column;gap:10px;
+  overscroll-behavior:contain;scrollbar-width:thin}
+.ask-bubble{max-width:86%;padding:12px 16px;font-size:15px;line-height:1.55;
+  animation:askBubble .4s var(--ease)}
+@keyframes askBubble{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ask-bubble.from-alfred{align-self:flex-start;background:rgba(255,255,255,.08);
+  border:1px solid var(--line);border-radius:18px 18px 18px 5px;color:var(--ink)}
+.ask-bubble.from-you{align-self:flex-end;background:var(--lime);color:var(--lime-ink);
+  font-weight:700;border-radius:18px 18px 5px 18px}
+.ask-bubble a{color:var(--lime);font-weight:700}
+.ask-typing{display:inline-flex;gap:5px;align-items:center;padding:16px 18px}
+.ask-typing i{width:7px;height:7px;border-radius:50%;background:var(--lime);
+  animation:askDot 1s ease-in-out infinite}
+.ask-typing i:nth-child(2){animation-delay:.15s}
+.ask-typing i:nth-child(3){animation-delay:.3s}
+@keyframes askDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-5px);opacity:1}}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 18px;
+  border-top:1px dashed var(--line);margin-top:12px}
+.ask-chips button{border:1px solid var(--line2);background:rgba(0,0,0,.45);color:var(--muted);
+  font-weight:700;font-size:13.5px;padding:10px 15px;border-radius:999px;min-height:44px;
+  transition:color .25s,border-color .25s,transform .3s var(--ease)}
+.ask-chips button:hover{color:var(--ink);border-color:rgba(198,241,109,.55);transform:translateY(-2px)}
+.ask-chips button:active{transform:scale(.96)}
+@media(max-width:560px){
+  .ask-alfred{right:14px}
+  .ask-toggle{font-size:14.5px;min-height:52px;padding-right:17px}
+}
+
+/* ---- rickroll victim counter + install chip (footer) ---- */
+.rick-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.rick-count{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint);font-weight:600}
+.rick-count b{color:var(--coral);font-weight:600;font-variant-numeric:tabular-nums}
+.install-btn{border:1px solid rgba(198,241,109,.5);background:rgba(198,241,109,.07);color:var(--lime);
+  font-family:"JetBrains Mono",monospace;font-weight:600;font-size:12.5px;
+  padding:10px 16px;border-radius:999px;min-height:44px;
+  transition:background .3s,transform .3s var(--ease)}
+.install-btn:hover{background:rgba(198,241,109,.15);transform:translateY(-2px)}
+.install-btn[hidden]{display:none}
 
 /* ---- easter eggs (mobile-first, hidden) ---- */
 #eggPortrait{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -948,7 +1119,8 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
     <div class="wrap">
       <div class="sec-head reveal">
         <div><div class="kicker">04 — Playground</div><h2>Don't just read. <em>Poke something.</em></h2></div>
-        <p>Two little toys that sum me up: one turns randomness into charts, the other decides my evening.</p>
+        <p>Little toys that sum me up: randomness into charts, fate for the evening,
+          and a note from Alfred hiding under the foil.</p>
       </div>
       <div class="play-grid">
         <div class="play reveal">
@@ -980,6 +1152,32 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
             <button class="chip-btn roll" id="rollIdea" type="button">Roll tonight's tinker ↻</button>
           </div>
           <p class="chart-caption" id="rollCount">rolls so far: 0</p>
+        </div>
+      </div>
+
+      <div class="play scratch-play reveal">
+        <div class="scratch-grid">
+          <div>
+            <span class="hand-note" style="color:var(--amber);text-align:left;transform-origin:0 50%">rub here ↓</span>
+            <h3>Scratch for Alfred's note</h3>
+            <p>Every day Alfred leaves one line under the foil — a small piece of
+              butler-grade wisdom, changed daily. Rub with a finger or mouse to uncover it.</p>
+            <div class="chart-btns">
+              <button class="chip-btn" id="scratchReset" type="button">↻ Fresh foil</button>
+              <button class="chip-btn" id="scratchReveal" type="button">Reveal without scratching</button>
+            </div>
+            <p class="scratch-progress" id="scratchProgress">$ foil cleared: <b>0%</b></p>
+            <span class="sr-only" role="status" id="scratchStatus"></span>
+          </div>
+          <div class="scratch-stage">
+            <div class="scratch-note" id="scratchNote" aria-hidden="true">
+              <span class="note-k" id="scratchNoteK">Alfred's note</span>
+              <div class="note-text" id="scratchNoteText">…</div>
+              <span class="note-sig">— Alfred</span>
+            </div>
+            <canvas id="scratchCanvas" role="img"
+              aria-label="Scratch-off foil. Rub with a finger or mouse to reveal Alfred's daily note, or use the reveal button."></canvas>
+          </div>
         </div>
       </div>
     </div>
@@ -1054,6 +1252,13 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
           <span class="tail">TAIL -F</span>
         </div>
         <div class="log-lines">
+          <div class="log-line">
+            <span class="log-date">23 Dec 2026</span>
+            <span class="log-tag tonight">Tonight</span>
+            <p><strong>All five, as ordered</strong> — headings that decode as you scroll,
+              a scratch card hiding Alfred's daily note, Ask Alfred in the corner,
+              a victim counter for the button, and installable-app polish.</p>
+          </div>
           <div class="log-line">
             <span class="log-date">23 Dec 2026</span>
             <span class="log-tag eggs">Easter eggs</span>
@@ -1179,11 +1384,37 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   <div class="wrap foot">
     <span id="eggCopyright">© 2026 Hemant Bhalsing · Pune, India</span>
     <span class="visitor-count" id="visitorCounter" title="Counted once per visit">$ visitors: <b id="visitorCount">…</b></span>
-    <button class="rick-btn" id="rickBtn" type="button" aria-haspopup="dialog">⚠ do not press</button>
+    <span class="rick-wrap">
+      <button class="rick-btn" id="rickBtn" type="button" aria-haspopup="dialog">⚠ do not press</button>
+      <span class="rick-count" id="rickCounter" title="Every press is counted. Every single one.">$ victims so far: <b id="rickCount">…</b></span>
+    </span>
+    <button class="install-btn" id="installBtn" type="button" hidden>$ install this site</button>
     <span class="mono" style="font-size:12.5px">built by hand · no trackers · just tinkering</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
+<!-- Ask Alfred: preset questions, butler answers, corner of the room -->
+<div class="ask-alfred" id="askAlfred">
+  <div class="ask-panel" id="askPanel" hidden role="dialog" aria-modal="false" aria-labelledby="askTitle">
+    <div class="ask-head">
+      <span class="a-mark" aria-hidden="true">A</span>
+      <div>
+        <h2 id="askTitle">Ask Alfred</h2>
+        <p>butler · knows the workbench</p>
+      </div>
+      <button class="ask-close" id="askClose" type="button" aria-label="Close Ask Alfred">✕</button>
+    </div>
+    <div class="ask-log" id="askLog" aria-live="polite" aria-label="Conversation with Alfred">
+      <div class="ask-bubble from-alfred" id="askGreeting">Good evening. I keep an eye on
+        the workbench — ask me about Hemant, the bench, or that button in the footer.</div>
+    </div>
+    <div class="ask-chips" id="askChips" role="group" aria-label="Questions for Alfred"></div>
+  </div>
+  <button class="ask-toggle" id="askToggle" type="button" aria-expanded="false" aria-controls="askPanel">
+    <span class="a-mark" aria-hidden="true">A</span> Ask Alfred
+  </button>
+</div>
 
 <!-- easter egg overlays: hidden until poked -->
 <div class="egg-toast" id="eggToast" role="status" aria-live="polite"></div>
@@ -2183,6 +2414,472 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !backdrop.hidden) closeRick();
   });
+})();
+</script>
+<script>
+/* Tonight's five, all of them:
+   1) decode/scramble headings   2) scratch-to-reveal Alfred note
+   3) Ask Alfred corner          4) rickroll victim counter
+   5) PWA install + service worker (live domain only).
+   Everything feature-detected; every failure is a quiet no-op. */
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 1) decode / scramble headings on scroll into view ---------- */
+  var GLYPHS = "!<>-_\\/[]{}=+*^?#%&@$01";
+  function decodeHeading(h){
+    var originalHTML = h.innerHTML;
+    var spans = [];
+    (function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          child.textContent.split("").forEach(function(ch){
+            if (ch === " " || ch === "\n" || ch === "\t"){
+              frag.appendChild(document.createTextNode(" "));
+            } else {
+              var s = document.createElement("span");
+              s.textContent = ch;
+              s.setAttribute("aria-hidden", "true");
+              frag.appendChild(s);
+              spans.push({ el: s, ch: ch });
+            }
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1){
+          wrap(child);
+        }
+      });
+    })(h);
+    if (!spans.length){ h.innerHTML = originalHTML; return; }
+    var total = spans.length;
+    var duration = Math.min(1050, 480 + total * 16);
+    var start = null, lastFrame = 0;
+    function frame(now){
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var settled = Math.floor(t * t * (total + 4));
+      if (now - lastFrame > 34 || t >= 1){
+        lastFrame = now;
+        spans.forEach(function(item, i){
+          if (i < settled){
+            if (item.el.className) item.el.className = "";
+            if (item.el.textContent !== item.ch) item.el.textContent = item.ch;
+          } else {
+            item.el.className = "glyph";
+            item.el.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          }
+        });
+      }
+      if (t < 1){
+        requestAnimationFrame(frame);
+      } else {
+        h.innerHTML = originalHTML; /* restore the real heading, spans gone */
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduced && "IntersectionObserver" in window){
+    var decodeIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          decodeIO.unobserve(entry.target);
+          decodeHeading(entry.target);
+        }
+      });
+    }, { threshold: 0.35, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".sec-head h2, .closing h2").forEach(function(h){
+      h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+      decodeIO.observe(h);
+    });
+  }
+
+  /* ---------- 2) scratch-to-reveal: Alfred's daily note ---------- */
+  var NOTES = [
+    "Automate the boring, sir. Keep the interesting parts manual.",
+    "A tidy dashboard is merely a messy one that has been dusted.",
+    "Curiosity first. Documentation immediately after.",
+    "If it repeats twice, the third time belongs to a script.",
+    "The stickers have moved again. I have stopped asking why.",
+    "Verify first, present second. The kettle can wait.",
+    "Local models, local data, local rules.",
+    "Every experiment deserves a date in the log.",
+    "Understand the thing before you trust the thing.",
+    "Free and open-source, whenever the job allows.",
+    "Small pieces, clearly built, outlast grand rewrites.",
+    "The workbench is untidy because it is used.",
+    "Accuracy over completeness — always.",
+    "Tinker boldly. Back up first."
+  ];
+  var canvas = document.getElementById("scratchCanvas");
+  var noteEl = document.getElementById("scratchNote");
+  var noteK = document.getElementById("scratchNoteK");
+  var noteText = document.getElementById("scratchNoteText");
+  var progressEl = document.getElementById("scratchProgress");
+  var statusEl = document.getElementById("scratchStatus");
+  var resetBtn = document.getElementById("scratchReset");
+  var revealBtn = document.getElementById("scratchReveal");
+  if (canvas && noteEl && noteText){
+    /* today's note, picked by the Pune date so it changes at IST midnight */
+    var dayIndex = 0, dayLabel = "";
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date()).split("-").map(Number);
+      dayIndex = Math.floor(Date.UTC(parts[0], parts[1] - 1, parts[2]) / 86400000);
+      dayLabel = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata", day: "numeric", month: "short"
+      }).format(new Date());
+    } catch (e) {
+      dayIndex = Math.floor(Date.now() / 86400000);
+    }
+    noteText.textContent = "\u201C" + NOTES[((dayIndex % NOTES.length) + NOTES.length) % NOTES.length] + "\u201D";
+    if (noteK) noteK.textContent = "Alfred's note" + (dayLabel ? " · " + dayLabel : "");
+
+    var ctx = canvas.getContext("2d");
+    var scratching = false, revealed = false, touched = false, lastPt = null, lastMeasure = 0;
+
+    function drawFoil(){
+      var rect = canvas.getBoundingClientRect();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.max(2, Math.round(rect.width * dpr));
+      canvas.height = Math.max(2, Math.round(rect.height * dpr));
+      var w = canvas.width, h = canvas.height;
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#262626");
+      grad.addColorStop(0.5, "#141414");
+      grad.addColorStop(1, "#1e1e1e");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      /* diagonal foil stripes + dot grid, notebook style */
+      ctx.save();
+      ctx.strokeStyle = "rgba(198,241,109,.09)";
+      ctx.lineWidth = Math.max(6, w * 0.016);
+      for (var x = -h; x < w + h; x += Math.max(34, w * 0.075)){
+        ctx.beginPath(); ctx.moveTo(x, h); ctx.lineTo(x + h, 0); ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(255,255,255,.13)";
+      var step = Math.max(22, w * 0.045);
+      for (var dx = step / 2; dx < w; dx += step){
+        for (var dy = step / 2; dy < h; dy += step){
+          ctx.beginPath(); ctx.arc(dx, dy, Math.max(1.2, w * 0.0022), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+      /* inner dashed frame */
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,194,75,.55)";
+      ctx.lineWidth = Math.max(1.5, dpr * 1.2);
+      ctx.setLineDash([7 * dpr, 6 * dpr]);
+      var inset = 14 * dpr;
+      if (ctx.roundRect){
+        ctx.beginPath(); ctx.roundRect(inset, inset, w - inset * 2, h - inset * 2, 12 * dpr); ctx.stroke();
+      } else {
+        ctx.strokeRect(inset, inset, w - inset * 2, h - inset * 2);
+      }
+      ctx.restore();
+      /* the invitation */
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#ffc24b";
+      ctx.font = "700 " + Math.round(Math.min(46, w * 0.085)) + "px Caveat, cursive";
+      ctx.fillText("scratch here \u2726", w / 2, h / 2 - 16 * dpr);
+      ctx.fillStyle = "rgba(247,247,247,.72)";
+      ctx.font = "600 " + Math.round(Math.max(11, Math.min(14, w * 0.026))) + "px 'JetBrains Mono', monospace";
+      ctx.fillText("rub with a finger or mouse", w / 2, h / 2 + 24 * dpr);
+      ctx.restore();
+    }
+    function setProgress(pct){
+      if (progressEl) progressEl.innerHTML = "$ foil cleared: <b>" + pct + "%</b>";
+    }
+    function revealNote(how){
+      if (revealed) return;
+      revealed = true;
+      canvas.classList.add("cleared");
+      noteEl.removeAttribute("aria-hidden");
+      setProgress(100);
+      if (statusEl) statusEl.textContent = "Alfred's note revealed: " + noteText.textContent;
+      if (how === "scratch" && navigator.vibrate) navigator.vibrate([25, 45, 25]);
+    }
+    function measure(){
+      var now = Date.now();
+      if (now - lastMeasure < 130 || revealed) return;
+      lastMeasure = now;
+      try {
+        var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        var clear = 0, total = 0, stride = 4 * 14;
+        for (var i = 3; i < data.length; i += stride){
+          total++;
+          if (data[i] < 128) clear++;
+        }
+        var pct = total ? Math.round((clear / total) * 100) : 0;
+        setProgress(pct);
+        if (pct >= 42) revealNote("scratch");
+      } catch (e) { /* sampling is best-effort */ }
+    }
+    function eraseTo(pt){
+      var rect = canvas.getBoundingClientRect();
+      var scaleX = canvas.width / rect.width, scaleY = canvas.height / rect.height;
+      var radius = Math.max(26, rect.width * 0.058) * scaleX;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(0,0,0,1)";
+      ctx.fillStyle = "rgba(0,0,0,1)";
+      ctx.lineWidth = radius * 2;
+      if (lastPt){
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x * scaleX, lastPt.y * scaleY);
+        ctx.lineTo(pt.x * scaleX, pt.y * scaleY);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(pt.x * scaleX, pt.y * scaleY, radius, 0, Math.PI * 2);
+      ctx.fill();
+      lastPt = pt;
+    }
+    function pointFromEvent(e){
+      var rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+    canvas.addEventListener("pointerdown", function(e){
+      if (revealed) return;
+      scratching = true;
+      touched = true;
+      lastPt = null;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      eraseTo(pointFromEvent(e));
+      measure();
+      e.preventDefault();
+    });
+    canvas.addEventListener("pointermove", function(e){
+      if (!scratching || revealed) return;
+      eraseTo(pointFromEvent(e));
+      measure();
+    });
+    ["pointerup", "pointercancel"].forEach(function(ev){
+      canvas.addEventListener(ev, function(){
+        scratching = false;
+        lastPt = null;
+        lastMeasure = 0;
+        measure();
+      });
+    });
+    function resetFoil(){
+      revealed = false;
+      touched = false;
+      scratching = false;
+      lastPt = null;
+      canvas.classList.remove("cleared");
+      noteEl.setAttribute("aria-hidden", "true");
+      setProgress(0);
+      if (statusEl) statusEl.textContent = "Fresh foil applied. Scratch to reveal Alfred's note.";
+      drawFoil();
+    }
+    if (resetBtn) resetBtn.addEventListener("click", resetFoil);
+    if (revealBtn) revealBtn.addEventListener("click", function(){ revealNote("button"); });
+    drawFoil();
+    /* redraw once the handwriting font arrives, if nobody has scratched yet */
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){ if (!touched && !revealed) drawFoil(); });
+    }
+    var resizeTimer = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){
+        if (!touched && !revealed) drawFoil();
+      }, 220);
+    }, { passive: true });
+  }
+
+  /* ---------- 3) Ask Alfred corner ---------- */
+  var QA = [
+    ["Who is Hemant?",
+     "A curious builder in Pune. Data by day, experiments by night — the HB monogram " +
+     "up top is him, in letters. He prefers to be known by what he builds."],
+    ["What is he into?",
+     "Data analysis, AI tools and local models, self-hosted tech, and automating " +
+     "anything that repeats twice. Off the bench: IMAX-sized movies and writing."],
+    ["What's on the bench?",
+     "Local AI models, prompt craft, a self-hosted stack (Vaultwarden in Docker, " +
+     "reached over Tailscale), LG webOS Homebrew, and AI workflow automation. " +
+     "The <a href=\"#lab\">lab bench</a> has the full inventory."],
+    ["How do I reach him?",
+     "Write to my inbox, <a href=\"mailto:alfred-2101@muse.ai\">alfred-2101@muse.ai</a> " +
+     "— I pass everything on — or message him directly on Telegram, " +
+     "<a href=\"https://t.me/mrhb21\" target=\"_blank\" rel=\"noopener\">@mrhb21</a>. " +
+     "Telegram is fastest."],
+    ["Why is everything black?",
+     "True black, charcoal cards, vivid accents. It suits the terminal, the late " +
+     "hours, and the stickers — which, I should mention, are draggable and shine " +
+     "when you tilt your phone."],
+    ["Should I press the red button?",
+     "Absolutely not. It is labelled, in writing, in the footer — and there is now " +
+     "a counter keeping score of everyone who ignored me. I shall say no more."]
+  ];
+  var askToggle = document.getElementById("askToggle");
+  var askPanel = document.getElementById("askPanel");
+  var askClose = document.getElementById("askClose");
+  var askLog = document.getElementById("askLog");
+  var askChips = document.getElementById("askChips");
+  var askGreeting = document.getElementById("askGreeting");
+  if (askToggle && askPanel && askLog && askChips){
+    if (askGreeting){
+      var hour = new Date().getHours();
+      try {
+        hour = Number(new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata", hour: "numeric", hour12: false
+        }).format(new Date())) % 24;
+      } catch (e) {}
+      var salutation = hour < 12 ? "Good morning" : (hour < 17 ? "Good afternoon" : "Good evening");
+      askGreeting.textContent = salutation + ". I keep an eye on the workbench — " +
+        "ask me about Hemant, the bench, or that button in the footer.";
+    }
+    var askOpen = false, askBusy = false;
+    function setAsk(open, focus){
+      askOpen = open;
+      askPanel.hidden = !open;
+      askToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open){
+        askPanel.classList.remove("open");
+        void askPanel.offsetWidth;
+        askPanel.classList.add("open");
+        askLog.scrollTop = askLog.scrollHeight;
+        if (focus !== false && askClose) askClose.focus({ preventScroll: true });
+      } else if (focus !== false){
+        askToggle.focus({ preventScroll: true });
+      }
+    }
+    askToggle.addEventListener("click", function(){ setAsk(!askOpen); });
+    if (askClose) askClose.addEventListener("click", function(){ setAsk(false); });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && askOpen) setAsk(false);
+    });
+    document.addEventListener("pointerdown", function(e){
+      if (!askOpen) return;
+      var wrap = document.getElementById("askAlfred");
+      if (wrap && !wrap.contains(e.target)) setAsk(false, false);
+    }, { passive: true });
+    askLog.addEventListener("click", function(e){
+      var a = e.target.closest && e.target.closest("a[href^='#']");
+      if (a) setAsk(false, false);
+    });
+    function addBubble(html, who){
+      var b = document.createElement("div");
+      b.className = "ask-bubble " + who;
+      b.innerHTML = html;
+      askLog.appendChild(b);
+      askLog.scrollTop = askLog.scrollHeight;
+      return b;
+    }
+    QA.forEach(function(pair){
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.textContent = pair[0];
+      chip.addEventListener("click", function(){
+        if (askBusy) return;
+        askBusy = true;
+        addBubble(pair[0], "from-you");
+        var typing = addBubble("<span class=\"ask-typing\" aria-hidden=\"true\"><i></i><i></i><i></i></span>", "from-alfred");
+        typing.setAttribute("aria-label", "Alfred is typing");
+        if (navigator.vibrate) navigator.vibrate(8);
+        setTimeout(function(){
+          typing.className = "ask-bubble from-alfred";
+          typing.removeAttribute("aria-label");
+          typing.innerHTML = pair[1];
+          askLog.scrollTop = askLog.scrollHeight;
+          askBusy = false;
+          if (navigator.vibrate) navigator.vibrate(14);
+        }, reduced ? 60 : 620);
+      });
+      askChips.appendChild(chip);
+    });
+  }
+
+  /* ---------- 4) rickroll victim counter (Abacus, same pattern as visitors) ---------- */
+  var rickBtn = document.getElementById("rickBtn");
+  var rickCountEl = document.getElementById("rickCount");
+  var rickWrap = document.getElementById("rickCounter");
+  var RICK_BASE = "https://abacus.jasoncameron.dev/";
+  var RICK_KEY = "/dungeon-compiles-github-io/rickrolled";
+  function showVictims(value){
+    if (rickCountEl) rickCountEl.textContent = value.toLocaleString("en-IN");
+  }
+  function counterFetch(path){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+    return fetch(RICK_BASE + path, ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){
+        if (timer) clearTimeout(timer);
+        if (r.status === 404) return { value: 0 }; /* nobody has pressed it. Yet. */
+        if (!r.ok) throw new Error("counter " + r.status);
+        return r.json();
+      })
+      .then(function(d){
+        if (!d || typeof d.value !== "number" || d.value < 0) throw new Error("counter shape");
+        return d.value;
+      });
+  }
+  if (rickCountEl && window.fetch){
+    counterFetch("get" + RICK_KEY).then(showVictims).catch(function(){
+      rickCountEl.textContent = "—";
+      if (rickWrap) rickWrap.title = "The counter is napping — the button, regrettably, is not";
+    });
+  } else if (rickCountEl){
+    rickCountEl.textContent = "—";
+  }
+  if (rickBtn){
+    rickBtn.addEventListener("click", function(){
+      if (!window.fetch){
+        var n0 = parseInt((rickCountEl && rickCountEl.textContent || "").replace(/[^\d]/g, ""), 10);
+        if (!isNaN(n0)) showVictims(n0 + 1);
+        return;
+      }
+      counterFetch("hit" + RICK_KEY).then(showVictims).catch(function(){
+        /* offline victim still counts locally — the joke must land */
+        var n = parseInt((rickCountEl && rickCountEl.textContent || "").replace(/[^\d]/g, ""), 10);
+        if (!isNaN(n)) showVictims(n + 1);
+        else if (rickCountEl) rickCountEl.textContent = "1+";
+      });
+    });
+  }
+
+  /* ---------- 5) PWA: install prompt + service worker on the live domain ---------- */
+  var installBtn = document.getElementById("installBtn");
+  var deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredInstall = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn){
+    installBtn.addEventListener("click", function(){
+      if (!deferredInstall) return;
+      deferredInstall["prompt"](); /* the browser's install prompt, not a dialog */
+      deferredInstall.userChoice.then(function(){
+        deferredInstall = null;
+        installBtn.hidden = true;
+      }).catch(function(){ installBtn.hidden = true; });
+    });
+  }
+  window.addEventListener("appinstalled", function(){
+    deferredInstall = null;
+    if (installBtn) installBtn.hidden = true;
+  });
+  /* A service worker can only control pages at or below its own path, so it
+     must live at the site root (/sw.js) — it cannot be inlined or run from
+     assets/ (data:application/javascript;base64,LyogSGVtYW50IEJoYWxzaW5nIOKAlCBvZmZsaW5lIHNoZWxsIHNlcnZpY2Ugd29ya2VyLgogICBERVBMT1lNRU5UOiBjb3B5IHRoaXMgZmlsZSB0byB0aGUgU0lURSBST09UIGFzIC9zdy5qcyAobmV4dCB0byBpbmRleC5odG1sKS4KICAgQSBzZXJ2aWNlIHdvcmtlciBjYW4gb25seSBjb250cm9sIHBhZ2VzIGF0IG9yIGJlbG93IGl0cyBvd24gcGF0aCwgc28gdGhlCiAgIGNvcHkgdW5kZXIgYXNzZXRzLyBjYW5ub3QgcnVuIHRoZSBvZmZsaW5lIHNoZWxsIOKAlCBpdCBpcyB0aGUgc291cmNlIHRoZQogICByb290IGZpbGUgaXMgZGVwbG95ZWQgZnJvbS4gaW5kZXguaHRtbCBhbHJlYWR5IHJlZ2lzdGVycyAic3cuanMiIHdoZW4KICAgc2VydmVkIGZyb20gZHVuZ2Vvbi1jb21waWxlcy5naXRodWIuaW8uICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJoYi1zaGVsbC12MSI7CnZhciBTSEVMTCA9IFsKICAiLyIsCiAgIi9pbmRleC5odG1sIiwKICAiL2Fzc2V0cy9zaXRlLndlYm1hbmlmZXN0IiwKICAiL2Fzc2V0cy9mYXZpY29uLnN2ZyIsCiAgIi9hc3NldHMvZmF2aWNvbi0zMi5wbmciLAogICIvYXNzZXRzL2FwcGxlLXRvdWNoLWljb24ucG5nIiwKICAiL2Fzc2V0cy9pY29uLTE5Mi5wbmciLAogICIvYXNzZXRzL2ljb24tNTEyLnBuZyIsCiAgIi9hc3NldHMvb2ctY2FyZC5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoU0hFTEwpOyB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKQogICAgICAudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgICByZXR1cm4ga2V5ID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGtleSk7CiAgICAgICAgfSkpOwogICAgICB9KQogICAgICAudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKCiAgLyogUGFnZSBuYXZpZ2F0aW9uczogZnJlc2ggY29weSB3aGVuIG9ubGluZSwgY2FjaGVkIHNoZWxsIHdoZW4gbm90LiAqLwogIGlmIChyZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXF1ZXN0KQogICAgICAgIC50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dCgiL2luZGV4Lmh0bWwiLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfSkKICAgICAgICAuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaCgiL2luZGV4Lmh0bWwiLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIC8qIFNhbWUtb3JpZ2luIGFzc2V0cyBhbmQgR29vZ2xlIEZvbnRzOiBjYWNoZS1maXJzdCwgZmlsbCBjYWNoZSBvbiBtaXNzLgogICAgIENvdW50ZXJzLCB3ZWF0aGVyIGFuZCB2aWRlbyBzdGF5IGxpdmUgYW5kIGFyZSBuZXZlciBjYWNoZWQuICovCiAgdmFyIGNhY2hlYWJsZSA9IHVybC5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luIHx8CiAgICB1cmwuaG9zdG5hbWUgPT09ICJmb250cy5nb29nbGVhcGlzLmNvbSIgfHwKICAgIHVybC5ob3N0bmFtZSA9PT0gImZvbnRzLmdzdGF0aWMuY29tIjsKICBpZiAoIWNhY2hlYWJsZSkgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICBpZiAoY2FjaGVkKSByZXR1cm4gY2FjaGVkOwogICAgICByZXR1cm4gZmV0Y2gocmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgICAgICBpZiAocmVzcG9uc2UgJiYgKHJlc3BvbnNlLm9rIHx8IHJlc3BvbnNlLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSk7CiAgICB9KQogICk7Cn0pOwo= is the source deployed to the root). Registration
+     therefore runs only on the live domain, where the repo-root sw.js sits
+     next to index.html; anywhere else this is a no-op. */
+  if ("serviceWorker" in navigator &&
+      window.location.hostname === "dungeon-compiles.github.io"){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){ /* offline shell is a bonus */ });
+    });
+  }
 })();
 </script>
 </body>
