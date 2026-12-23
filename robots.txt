@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dungeon-compiles.github.io/sitemap.xml
