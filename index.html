@@ -815,6 +815,154 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
 .rick-toggle:hover{background:rgba(255,255,255,.12);border-color:rgba(255,122,89,.55);transform:translateY(-2px)}
 .rick-toggle:active{transform:scale(.96)}
 @media(max-width:560px){.rick-card{padding:22px 16px 18px}.rick-btn{font-size:13px}}
+/* ---- 27 Dec batch: parallax depth hero ----
+   JS lerps --par-x/--par-y (tilt or mouse, px) and --par-scroll (px, capped)
+   on :root; each layer multiplies them by its own depth. With reduced
+   motion the script never runs and every layer sits at zero. */
+.ambient::after{background-position:
+  calc(var(--par-x,0px) * -.35) calc(var(--par-y,0px) * -.35 + var(--par-scroll,0px) * .16)}
+.par-portrait{flex:none;will-change:translate;
+  translate:calc(var(--par-x,0px) * .7) calc(var(--par-y,0px) * .7 - var(--par-scroll,0px) * .1)}
+.bench{will-change:translate;
+  translate:calc(var(--par-x,0px) * -.45) calc(var(--par-y,0px) * -.45 + var(--par-scroll,0px) * .05)}
+.sticker{translate:
+  calc(var(--drag-x,0px) + var(--par-x,0px) * var(--depth,1.2))
+  calc(var(--drag-y,0px) + var(--par-y,0px) * var(--depth,1.2) - var(--par-scroll,0px) * var(--sdepth,.14))}
+.st-a{--depth:1.55;--sdepth:.17}
+.st-b{--depth:1.15;--sdepth:.11}
+.st-c{--depth:1.8;--sdepth:.2}
+.bench-uptime{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+  padding:14px 20px 4px;font-family:"JetBrains Mono",monospace;font-size:13px}
+.bench-uptime .p{color:var(--lime)}
+.bench-uptime .age{color:var(--muted)}
+.bench-uptime .age b{color:var(--amber);font-weight:600;font-variant-numeric:tabular-nums}
+.bench-uptime .since{color:var(--faint);font-size:11.5px}
+@media(max-width:560px){.bench-uptime{padding:12px 18px 2px;font-size:12px}}
+
+/* ---- 27 Dec batch: swipeable toolbox deck ---- */
+.deck-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  flex-wrap:wrap;margin-top:52px}
+.deck-head h3{font-size:clamp(23px,3vw,29px);font-weight:800}
+.deck-head h3 em{font-style:normal;color:var(--sky)}
+.deck-head p{color:var(--muted);margin:8px 0 0;font-size:15px;max-width:46ch}
+.deck-nav{display:flex;gap:10px;align-items:center}
+.deck-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);
+  background:rgba(255,255,255,.04);color:var(--ink);font-size:19px;line-height:1;
+  display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.deck-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(110,211,223,.55);transform:translateY(-2px)}
+.deck-btn:active{transform:scale(.94)}
+.deck-count{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint);
+  font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+.deck-count b{color:var(--sky);font-weight:600}
+.tool-deck{display:flex;gap:16px;margin-top:26px;padding:6px 2px 14px;max-width:100%;
+  overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x mandatory;scrollbar-width:none}
+.tool-deck::-webkit-scrollbar{display:none}
+.deck-card{flex:0 0 min(302px,79vw);scroll-snap-align:start;position:relative;
+  border:1px solid var(--line2);border-radius:24px;padding:26px 24px 24px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(28,28,28,.88),rgba(9,9,9,.93));
+  transition:border-color .35s,transform .45s var(--ease)}
+.deck-card:hover{border-color:rgba(255,255,255,.32);transform:translateY(-4px) rotate(-.4deg)}
+.deck-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);
+  background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 46%);
+          mask-image:linear-gradient(180deg,#000,transparent 46%)}
+.deck-card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+  margin-bottom:20px;position:relative;z-index:1;transform:rotate(-4deg);
+  background:var(--icbg,rgba(198,241,109,.13));color:var(--icc,var(--lime));
+  border:2px solid rgba(0,0,0,.85);box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.deck-card .deck-k{position:relative;z-index:1;font-family:"JetBrains Mono",monospace;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.deck-card h4{position:relative;z-index:1;font-family:"Bricolage Grotesque",sans-serif;
+  font-size:23px;font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:7px 0 0}
+.deck-card p{position:relative;z-index:1;color:var(--muted);margin:11px 0 0;
+  font-size:15px;line-height:1.6;min-height:3.2em}
+.deck-card .deck-tag{position:relative;z-index:1;display:inline-block;margin-top:18px;
+  font-size:12px;font-weight:800;color:var(--muted);border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.45)}
+.deck-progress{height:5px;border-radius:99px;background:rgba(255,255,255,.09);
+  overflow:hidden;margin-top:8px}
+.deck-progress i{display:block;height:100%;width:8%;border-radius:99px;
+  background:linear-gradient(90deg,var(--sky),var(--lime));transition:width .25s var(--ease)}
+.deck-hint{margin-top:12px;color:var(--faint);font-size:13px;font-weight:600;
+  font-family:"JetBrains Mono",monospace}
+
+/* ---- 27 Dec batch: sticker memory match ---- */
+.memory-play{margin-top:20px}
+.memory-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:36px;align-items:center}
+@media(max-width:900px){.memory-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
+.mem-stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.mem-stats span{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);
+  border:1px solid var(--line2);padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.4)}
+.mem-stats b{color:var(--lime);font-weight:600;font-variant-numeric:tabular-nums}
+.mem-stats .best b{color:var(--amber)}
+.mem-status{margin-top:16px;color:var(--faint);font-size:14px;font-weight:600;min-height:1.6em}
+.mem-status b{color:var(--amber)}
+.mem-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  width:min(560px,100%);margin-inline:auto}
+@media(max-width:480px){.mem-board{gap:9px}}
+.mem-card{position:relative;aspect-ratio:3/3.7;padding:0;border:0;background:none;
+  perspective:720px;-webkit-tap-highlight-color:transparent;border-radius:18px}
+.mem-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;
+  transition:transform .55s var(--ease)}
+.mem-card.flipped .mem-inner{transform:rotateY(180deg)}
+.mem-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;border-radius:18px;overflow:hidden;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  border:2px solid rgba(0,0,0,.85);box-shadow:0 16px 36px rgba(0,0,0,.42)}
+.mem-front{background:
+    radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px),
+    linear-gradient(160deg,#202020,#080808);
+  background-size:17px 17px,auto;color:var(--lime);
+  transition:border-color .3s,transform .3s var(--ease)}
+.mem-card:not(.flipped):hover .mem-front{border-color:rgba(198,241,109,.65)}
+.mem-card:not(.flipped):active .mem-front{transform:scale(.96)}
+.mem-front .mem-hb{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(21px,5.4vw,30px);letter-spacing:-.03em;line-height:1}
+.mem-front .mem-star{color:var(--amber);font-size:14px;line-height:1}
+.mem-back{transform:rotateY(180deg);background:var(--cardbg,var(--lime));
+  color:var(--cardink,#1a2a08);padding:10px 6px;text-align:center}
+.mem-back svg{flex:none}
+.mem-back .mem-label{font-weight:800;font-size:clamp(11px,2.9vw,13.5px);line-height:1.2}
+.mem-back .mem-check{position:absolute;top:7px;right:7px;width:22px;height:22px;
+  border-radius:50%;display:grid;place-items:center;background:#000;color:var(--lime);
+  font-size:12px;font-weight:800;opacity:0;transform:scale(.5);
+  transition:opacity .3s,transform .35s var(--ease)}
+.mem-card.matched{cursor:default}
+.mem-card.matched .mem-back{border-color:var(--lime);
+  box-shadow:0 0 0 2px rgba(198,241,109,.55),0 16px 36px rgba(0,0,0,.42)}
+.mem-card.matched .mem-check{opacity:1;transform:scale(1)}
+.mem-card.matched .mem-inner{animation:memMatch .5s var(--ease)}
+@keyframes memMatch{0%{scale:1}45%{scale:1.07}100%{scale:1}}
+
+/* ---- 27 Dec batch: save-contact card ---- */
+.contact-card.save-card{grid-column:1/-1;display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;gap:8px 26px;align-items:center;
+  border-color:rgba(255,194,75,.42);
+  background:linear-gradient(150deg,rgba(255,194,75,.12),rgba(9,9,9,.93) 56%)}
+.contact-card.save-card .ic{margin-bottom:0;background:rgba(255,194,75,.16);color:var(--amber)}
+.contact-card.save-card p{margin-top:6px}
+.save-btn{border:2px solid rgba(0,0,0,.85);background:var(--amber);color:#3a2703;
+  font-weight:800;font-size:15.5px;padding:14px 24px;border-radius:999px;min-height:52px;
+  display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+  box-shadow:0 14px 36px rgba(255,194,75,.24);transform:rotate(-1deg);
+  transition:transform .35s var(--ease),box-shadow .35s}
+.save-btn:hover{transform:rotate(1deg) translateY(-3px);box-shadow:0 20px 44px rgba(255,194,75,.34)}
+.save-btn:active{transform:scale(.96)}
+@media(max-width:700px){
+  .contact-card.save-card{grid-template-columns:minmax(0,1fr)}
+  .contact-card.save-card .ic{margin-bottom:4px}
+  .save-btn{justify-self:start;margin-top:14px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .par-portrait,.bench{translate:none}
+  .mem-card.matched .mem-inner{animation:none}
+  .deck-progress i{transition:none}
+}
+
 @media(prefers-reduced-motion:reduce){
   .sticker.egg-spin,main.egg-jelly,.egg-press-ring{animation:none}
   .egg-credits .roll{animation:none;transform:none;top:50%;translate:0 -50%}
@@ -870,6 +1018,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
       <div class="hero-grid">
         <div>
           <div class="identity fade-in">
+            <div class="par-portrait">
             <figure class="portrait-frame" id="eggPortrait" style="margin:0">
               <div class="portrait-art" aria-hidden="true">
                 <span class="portrait-tag">PUNE · INDIA</span>
@@ -881,6 +1030,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
                 <span>that's me — in letters!</span>
               </figcaption>
             </figure>
+            </div>
             <div class="identity-copy">
               <span class="hello">hey, I'm Hemant —</span>
               <p><strong>Curious builder in Pune.</strong> Data by day, experiments by night,
@@ -923,6 +1073,11 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
               <span class="live">TINKERING</span>
             </div>
             <div class="term" id="term" aria-label="A playful terminal showing Hemant's interests"></div>
+            <div class="bench-uptime" title="Counting from launch day, 22 December 2026 (IST)">
+              <span class="p">$ uptime --site</span>
+              <span class="age">alive <b id="siteAge">…</b></span>
+              <span class="since">since 22 Dec 2026 · still tinkering</span>
+            </div>
             <div class="bench-foot" aria-hidden="true">
               <span>uptime <b>curiosity: always on</b></span>
               <span>containers <b>running</b></span>
@@ -1110,6 +1265,110 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
           <span><i style="background:var(--amber)"></i>Systems</span>
           <span><i style="background:var(--coral)"></i>Creative</span>
         </div>
+
+        <!-- MY TOOLBOX deck — to update: copy one .deck-card, change icon colour
+             (--icbg/--icc), category, name, the one dry line and the tag. -->
+        <div class="deck-head">
+          <div>
+            <h3>My toolbox — <em>the regulars.</em></h3>
+            <p>The apps and tools that actually live on my bench, one dry line
+              each on why they stay. Swipe through the deck.</p>
+          </div>
+          <div class="deck-nav">
+            <button class="deck-btn" id="deckPrev" type="button" aria-label="Previous tool card">←</button>
+            <span class="deck-count" id="deckCount" aria-live="polite"><b>1</b> / 12</span>
+            <button class="deck-btn" id="deckNext" type="button" aria-label="Next tool card">→</button>
+          </div>
+        </div>
+        <div class="tool-deck" id="toolDeck" tabindex="0" role="region"
+             aria-label="My toolbox: swipeable cards for the tools Hemant tinkers with">
+          <article class="deck-card" style="--icbg:rgba(255,194,75,.15);--icc:var(--amber)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+            <span class="deck-k">Systems</span>
+            <h4>Docker</h4>
+            <p>Apps in neat boxes. The boxes occasionally argue; I referee.</p>
+            <span class="deck-tag">home cloud, boxed</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(110,211,223,.14);--icc:var(--sky)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="m7.2 10.8 9.4-3.6M7.2 13.2l9.4 3.6"/></svg></div>
+            <span class="deck-k">Systems</span>
+            <h4>Tailscale</h4>
+            <p>My private network — the home cloud, minus the cloud bill.</p>
+            <span class="deck-tag">reachable from anywhere</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(198,241,109,.14);--icc:var(--lime)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15.5h.01"/></svg></div>
+            <span class="deck-k">Systems</span>
+            <h4>Vaultwarden</h4>
+            <p>Passwords in my own vault. Trust issues, productively applied.</p>
+            <span class="deck-tag">my passwords, my server</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(198,241,109,.14);--icc:var(--lime)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+            <span class="deck-k">Data</span>
+            <h4>Power BI</h4>
+            <p>Dashboards that answer before the meeting finishes asking.</p>
+            <span class="deck-tag">the answer, at a glance</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(110,211,223,.14);--icc:var(--sky)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+            <span class="deck-k">Data</span>
+            <h4>SQL</h4>
+            <p>Asking data questions until it confesses. SELECT * FROM curiosity.</p>
+            <span class="deck-tag">interrogation, politely</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(198,241,109,.14);--icc:var(--lime)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 4v16M16 4v16"/></svg></div>
+            <span class="deck-k">Data</span>
+            <h4>Excel + VBA</h4>
+            <p>The spreadsheet fights back. Macros settle it, permanently.</p>
+            <span class="deck-tag">macros with superpowers</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(255,194,75,.15);--icc:var(--amber)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 12.5H11L9.5 22 19 10.5h-6.5L13 2z"/></svg></div>
+            <span class="deck-k">Code</span>
+            <h4>Apps Script</h4>
+            <p>Sheets on autopilot, so I never have to be.</p>
+            <span class="deck-tag">automation, glued in</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(167,139,250,.15);--icc:var(--violet)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></div>
+            <span class="deck-k">Creative</span>
+            <h4>Local AI models</h4>
+            <p>Models on my own machine. No cloud required; curiosity supplied locally.</p>
+            <span class="deck-tag">the current rabbit hole</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(110,211,223,.14);--icc:var(--sky)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+            <span class="deck-k">Code</span>
+            <h4>React + Node.js</h4>
+            <p>Interfaces up front, APIs behind the curtain. This page included.</p>
+            <span class="deck-tag">things people can click</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(255,122,89,.14);--icc:var(--coral)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 4 3-4 3M12.5 15.5H17"/></svg></div>
+            <span class="deck-k">Systems</span>
+            <h4>PowerShell</h4>
+            <p>Windows, scripted — five menus replaced by one honest line.</p>
+            <span class="deck-tag">clicking is for other people</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(255,122,89,.14);--icc:var(--coral)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m9.5 3 2.5 3L14.5 3M10 10.5l5 2.5-5 2.5v-5z"/></svg></div>
+            <span class="deck-k">Systems</span>
+            <h4>LG webOS Homebrew</h4>
+            <p>The TV, doing exactly what the manual never mentioned.</p>
+            <span class="deck-tag">big screen, my rules</span>
+          </article>
+          <article class="deck-card" style="--icbg:rgba(110,211,223,.14);--icc:var(--sky)">
+            <div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></div>
+            <span class="deck-k">Code</span>
+            <h4>WordPress</h4>
+            <p>Sites shipped fast, without reinventing the wheel every time.</p>
+            <span class="deck-tag">local businesses, found</span>
+          </article>
+        </div>
+        <div class="deck-progress" aria-hidden="true"><i id="deckProgress"></i></div>
+        <p class="deck-hint">$ swipe, scroll or use the arrows — the deck keeps its place</p>
       </div>
     </div>
   </section>
@@ -1120,7 +1379,7 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
       <div class="sec-head reveal">
         <div><div class="kicker">04 — Playground</div><h2>Don't just read. <em>Poke something.</em></h2></div>
         <p>Little toys that sum me up: randomness into charts, fate for the evening,
-          and a note from Alfred hiding under the foil.</p>
+          a note from Alfred hiding under the foil, and a sticker pairs game.</p>
       </div>
       <div class="play-grid">
         <div class="play reveal">
@@ -1178,6 +1437,29 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
             <canvas id="scratchCanvas" role="img"
               aria-label="Scratch-off foil. Rub with a finger or mouse to reveal Alfred's daily note, or use the reveal button."></canvas>
           </div>
+        </div>
+      </div>
+      <div class="play memory-play reveal">
+        <div class="memory-grid">
+          <div>
+            <span class="hand-note" style="color:var(--lime);text-align:left;transform-origin:0 50%">pairs game ↓</span>
+            <h3>Sticker memory match</h3>
+            <p>Sixteen cards, eight pairs, all borrowed from the stickers on this
+              site. Flip two at a time and find every match in as few flips as
+              you can — your best score is kept on this phone.</p>
+            <div class="mem-stats" aria-label="Game score">
+              <span>flips <b id="memFlips">0</b></span>
+              <span>pairs <b id="memPairs">0 / 8</b></span>
+              <span class="best">best <b id="memBest">—</b></span>
+            </div>
+            <div class="chart-btns">
+              <button class="chip-btn roll" id="memNew" type="button"
+                style="background:var(--lime);color:var(--lime-ink);border-color:var(--lime);box-shadow:0 10px 30px rgba(198,241,109,.25)">↻ Shuffle &amp; play</button>
+            </div>
+            <p class="mem-status" id="memStatus" role="status" aria-live="polite">Tap a card to start. The stickers are watching.</p>
+          </div>
+          <div class="mem-board" id="memBoard" role="group"
+               aria-label="Memory match board: sixteen face-down cards, eight pairs to find"></div>
         </div>
       </div>
     </div>
@@ -1252,6 +1534,13 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
           <span class="tail">TAIL -F</span>
         </div>
         <div class="log-lines">
+          <div class="log-line">
+            <span class="log-date">27 Dec 2026</span>
+            <span class="log-tag tonight">Tonight</span>
+            <p><strong>All five, once more</strong> — a parallax hero with real depth,
+              a sticker memory-match game, a swipeable toolbox deck, a one-tap
+              save-contact card, and a terminal line counting the site's age live.</p>
+          </div>
           <div class="log-line">
             <span class="log-date">23 Dec 2026</span>
             <span class="log-tag tonight">Tonight</span>
@@ -1370,6 +1659,18 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
           <p>The fastest way to reach me directly — say hello, or send me
             whatever you're tinkering with.</p>
           <a class="go" href="https://t.me/mrhb21" target="_blank" rel="noopener">Open Telegram <span class="arr">↗</span></a>
+        </div>
+        <div class="contact-card save-card">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.4c.7-1.5 1.9-2.2 3.2-2.2s2.5.7 3.2 2.2M16 10h3M16 14h3"/></svg></div>
+          <div>
+            <h3>Keep the route, skip the copying</h3>
+            <p>One tap downloads a contact card with just Alfred's email and
+              Telegram @mrhb21 — nothing else. House rules.</p>
+          </div>
+          <button class="save-btn" id="saveContact" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            <span id="saveContactLabel">Save contact card</span>
+          </button>
         </div>
       </div>
       <div class="hero-ctas">
@@ -1588,7 +1889,9 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
       if (!dragging) return;
       var dx = origX + (e.clientX - startX);
       var dy = origY + (e.clientY - startY);
-      el.style.translate = dx + "px " + dy + "px";
+      /* drag offsets live in vars so CSS can add the parallax drift on top */
+      el.style.setProperty("--drag-x", dx + "px");
+      el.style.setProperty("--drag-y", dy + "px");
       el.dataset.dx = dx; el.dataset.dy = dy;
       var travelled = Math.hypot(e.clientX - startX, e.clientY - startY);
       if (travelled - lastTickAt >= 70){ lastTickAt = travelled; haptic(4); }
@@ -2878,6 +3181,339 @@ main.egg-jelly{animation:eggJelly .95s var(--ease);transform-origin:50% 40%}
       window.location.hostname === "dungeon-compiles.github.io"){
     window.addEventListener("load", function(){
       navigator.serviceWorker.register("sw.js").catch(function(){ /* offline shell is a bonus */ });
+    });
+  }
+})();
+</script>
+<script>
+/* 27 Dec batch, all five:
+   1) parallax depth hero   2) sticker memory match (best score on-device)
+   3) swipeable toolbox deck   4) save-contact card (.vcf download)
+   5) site-age ticker since launch on 22 Dec 2026.
+   Everything feature-detected; every failure is a quiet no-op. */
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+  function haptic(ms){ if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  /* ---------- 1) parallax depth hero ----------
+     Tilt (phone) or mouse (desktop) plus scroll feed three targets;
+     a lerp loop eases the CSS vars the layers multiply by their depth.
+     The HB polaroid floats nearest, stickers nearer still, the bench
+     lags behind and the dot grid drifts slowest of all. */
+  var hero = document.querySelector(".hero");
+  if (hero && !reduced){
+    var root = document.documentElement;
+    var target = { x: 0, y: 0, s: 0 };
+    var current = { x: 0, y: 0, s: 0 };
+    var heroVisible = true, rafId = null;
+    function applyParallax(){
+      root.style.setProperty("--par-x", current.x.toFixed(2) + "px");
+      root.style.setProperty("--par-y", current.y.toFixed(2) + "px");
+      root.style.setProperty("--par-scroll", current.s.toFixed(1) + "px");
+    }
+    function parallaxFrame(){
+      rafId = null;
+      var dx = target.x - current.x, dy = target.y - current.y, ds = target.s - current.s;
+      current.x += dx * .075;
+      current.y += dy * .075;
+      current.s += ds * .11;
+      if (Math.abs(dx) < .02) current.x = target.x;
+      if (Math.abs(dy) < .02) current.y = target.y;
+      if (Math.abs(ds) < .2) current.s = target.s;
+      applyParallax();
+      if (heroVisible &&
+          (current.x !== target.x || current.y !== target.y || current.s !== target.s)){
+        rafId = requestAnimationFrame(parallaxFrame);
+      }
+    }
+    function wakeParallax(){
+      if (heroVisible && rafId === null) rafId = requestAnimationFrame(parallaxFrame);
+    }
+    function readScroll(){
+      target.s = clamp(window.scrollY || 0, 0, 520);
+      wakeParallax();
+    }
+    window.addEventListener("scroll", readScroll, { passive: true });
+    readScroll();
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible){ readScroll(); wakeParallax(); }
+      }, { threshold: 0 }).observe(hero);
+    }
+    if (finePointer){
+      hero.addEventListener("pointermove", function(e){
+        var r = hero.getBoundingClientRect();
+        target.x = clamp((e.clientX - r.left) / r.width - .5, -.5, .5) * 28;
+        target.y = clamp((e.clientY - r.top) / r.height - .5, -.5, .5) * 20;
+        wakeParallax();
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function(){
+        target.x = 0; target.y = 0; wakeParallax();
+      }, { passive: true });
+    }
+    var orientationAttached = false;
+    function attachOrientation(){
+      if (orientationAttached) return;
+      orientationAttached = true;
+      window.addEventListener("deviceorientation", function(e){
+        if (e.gamma === null || e.gamma === undefined) return;
+        target.x = clamp(e.gamma / 28, -1, 1) * 14;
+        target.y = clamp(((e.beta || 40) - 40) / 28, -1, 1) * 10;
+        wakeParallax();
+      }, { passive: true });
+    }
+    if (typeof DeviceOrientationEvent !== "undefined" &&
+        typeof DeviceOrientationEvent.requestPermission === "function"){
+      /* iOS permission arrives with the shake egg's first tap */
+      window.addEventListener("hb:orientation-granted", attachOrientation);
+    } else if ("DeviceOrientationEvent" in window){
+      attachOrientation();
+    }
+  }
+
+  /* ---------- 5) site-age ticker ----------
+     Launch day was 22 Dec 2026; count from that midnight, Pune time. */
+  var ageEl = document.getElementById("siteAge");
+  if (ageEl){
+    var LAUNCH = Date.UTC(2026, 11, 21, 18, 30, 0); /* 22 Dec 2026, 00:00 IST */
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    function tickAge(){
+      var secs = Math.max(0, Math.floor((Date.now() - LAUNCH) / 1000));
+      var d = Math.floor(secs / 86400);
+      var h = Math.floor(secs % 86400 / 3600);
+      var m = Math.floor(secs % 3600 / 60);
+      var s = secs % 60;
+      ageEl.textContent = d + "d " + pad(h) + "h " + pad(m) + "m " + pad(s) + "s";
+    }
+    tickAge();
+    setInterval(tickAge, 1000);
+  }
+
+  /* ---------- 3) swipeable toolbox deck ---------- */
+  var deck = document.getElementById("toolDeck");
+  if (deck){
+    var deckCards = deck.querySelectorAll(".deck-card");
+    var deckCount = document.getElementById("deckCount");
+    var deckProgress = document.getElementById("deckProgress");
+    var deckTicking = false;
+    function deckStep(){
+      return deckCards.length ? deckCards[0].offsetWidth + 16 : deck.clientWidth;
+    }
+    function updateDeck(){
+      deckTicking = false;
+      var max = deck.scrollWidth - deck.clientWidth;
+      var idx = clamp(Math.round(deck.scrollLeft / deckStep()), 0, deckCards.length - 1);
+      if (deckCount) deckCount.innerHTML = "<b>" + (idx + 1) + "</b> / " + deckCards.length;
+      if (deckProgress){
+        var pct = max > 0 ? 8 + 92 * clamp(deck.scrollLeft / max, 0, 1) : 100;
+        deckProgress.style.width = pct.toFixed(1) + "%";
+      }
+    }
+    deck.addEventListener("scroll", function(){
+      if (!deckTicking){ deckTicking = true; requestAnimationFrame(updateDeck); }
+    }, { passive: true });
+    window.addEventListener("resize", updateDeck, { passive: true });
+    function deckGo(dir){
+      var max = deck.scrollWidth - deck.clientWidth;
+      var next = deck.scrollLeft + dir * deckStep();
+      if (dir > 0 && deck.scrollLeft >= max - 4) next = 0;         /* wrap to the start */
+      if (dir < 0 && deck.scrollLeft <= 4) next = max;             /* wrap to the end */
+      deck.scrollTo({ left: next, behavior: reduced ? "auto" : "smooth" });
+      haptic(6);
+    }
+    var prevBtn = document.getElementById("deckPrev");
+    var nextBtn = document.getElementById("deckNext");
+    if (prevBtn) prevBtn.addEventListener("click", function(){ deckGo(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function(){ deckGo(1); });
+    updateDeck();
+  }
+
+  /* ---------- 2) sticker memory match ---------- */
+  var board = document.getElementById("memBoard");
+  if (board){
+    var ICON = function(inner){
+      return '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+    };
+    var FACES = [
+      { name: "Data", bg: "#c6f16d", ink: "#1a2a08",
+        icon: ICON('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>') },
+      { name: "Local AI", bg: "#a78bfa", ink: "#241243",
+        icon: ICON('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>') },
+      { name: "Docker", bg: "#6ed3df", ink: "#06333a",
+        icon: ICON('<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>') },
+      { name: "Terminal", bg: "#f7f7f7", ink: "#111111",
+        icon: ICON('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 4 3-4 3M12.5 15.5H17"/>') },
+      { name: "HB", bg: "#ffc24b", ink: "#3a2703",
+        icon: '<span class="mem-hb" aria-hidden="true" style="font-family:\'Bricolage Grotesque\',sans-serif;' +
+              'font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1">HB</span>' },
+      { name: "Automate", bg: "#ff7a59", ink: "#3d1306",
+        icon: ICON('<path d="M13 2 4.5 12.5H11L9.5 22 19 10.5h-6.5L13 2z"/>') },
+      { name: "Movies", bg: "#93c5fd", ink: "#12283f",
+        icon: ICON('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5v-5z"/>') },
+      { name: "Writing", bg: "#f9a8d4", ink: "#4a1030",
+        icon: ICON('<path d="M4 20l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L8 19l-4 1z"/><path d="m14.5 6.5 3 3"/>') }
+    ];
+    var flipsEl = document.getElementById("memFlips");
+    var pairsEl = document.getElementById("memPairs");
+    var bestEl = document.getElementById("memBest");
+    var statusEl = document.getElementById("memStatus");
+    var BEST_KEY = "hb-memory-best-flips";
+    var best = null;
+    try {
+      var stored = parseInt(window.localStorage.getItem(BEST_KEY), 10);
+      if (stored > 0) best = stored;
+    } catch (e) { /* private mode: best lives for the visit only */ }
+    function showBest(){ if (bestEl) bestEl.textContent = best ? best + " flips" : "—"; }
+    showBest();
+
+    var open = [], flips = 0, pairs = 0, locked = false;
+    var missLines = [
+      "Not a pair — the stickers keep their secrets.",
+      "No match. The bench remains unimpressed.",
+      "Close. Well, adjacent, at least.",
+      "Alfred saw where that one was. He is not telling."
+    ];
+    var missIdx = 0;
+    function setStatus(html){ if (statusEl) statusEl.innerHTML = html; }
+    function updateStats(){
+      if (flipsEl) flipsEl.textContent = flips;
+      if (pairsEl) pairsEl.textContent = pairs + " / " + FACES.length;
+    }
+    function newGame(){
+      open = []; flips = 0; pairs = 0; locked = false;
+      updateStats();
+      setStatus("Fresh shuffle. Tap a card — eight pairs are hiding in there.");
+      var deckCards2 = [];
+      FACES.forEach(function(face, i){
+        deckCards2.push({ face: face, pair: i });
+        deckCards2.push({ face: face, pair: i });
+      });
+      for (var i = deckCards2.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = deckCards2[i]; deckCards2[i] = deckCards2[j]; deckCards2[j] = tmp;
+      }
+      board.innerHTML = "";
+      deckCards2.forEach(function(card, idx){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mem-card";
+        btn.dataset.pair = card.pair;
+        btn.dataset.name = card.face.name;
+        btn.setAttribute("aria-label", "Card " + (idx + 1) + " of 16, face down");
+        btn.innerHTML =
+          '<span class="mem-inner">' +
+            '<span class="mem-face mem-front"><span class="mem-star" aria-hidden="true">✦</span>' +
+              '<span class="mem-hb" aria-hidden="true">HB</span>' +
+              '<span class="mem-star" aria-hidden="true">✦</span></span>' +
+            '<span class="mem-face mem-back" style="--cardbg:' + card.face.bg +
+              ';--cardink:' + card.face.ink + '">' +
+              '<span class="mem-check" aria-hidden="true">✓</span>' +
+              card.face.icon +
+              '<span class="mem-label">' + card.face.name + "</span></span>" +
+          "</span>";
+        board.appendChild(btn);
+      });
+    }
+    function finishGame(){
+      var isBest = !best || flips < best;
+      if (isBest){
+        best = flips;
+        try { window.localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+        showBest();
+      }
+      setStatus("All eight pairs in <b>" + flips + " flips</b>." +
+        (isBest ? " New best on this phone — Alfred is quietly impressed."
+                : " Best on this phone: " + best + " flips. Shuffle and chase it."));
+      haptic([35, 55, 35]);
+    }
+    board.addEventListener("click", function(e){
+      var btn = e.target.closest && e.target.closest(".mem-card");
+      if (!btn || locked || btn.classList.contains("flipped")) return;
+      btn.classList.add("flipped");
+      btn.setAttribute("aria-label", btn.dataset.name + ", face up");
+      flips++;
+      updateStats();
+      haptic(8);
+      open.push(btn);
+      if (open.length < 2) return;
+      locked = true;
+      var a = open[0], b = open[1];
+      open = [];
+      if (a.dataset.pair === b.dataset.pair){
+        setTimeout(function(){
+          [a, b].forEach(function(el){
+            el.classList.add("matched");
+            el.setAttribute("aria-label", el.dataset.name + ", matched");
+            el.disabled = true;
+          });
+          pairs++;
+          updateStats();
+          locked = false;
+          haptic([18, 40, 18]);
+          if (pairs === FACES.length) finishGame();
+          else setStatus("<b>" + a.dataset.name + "</b> — pair " + pairs + " of " +
+            FACES.length + " found, " + flips + " flips in.");
+        }, reduced ? 60 : 300);
+      } else {
+        setTimeout(function(){
+          [a, b].forEach(function(el, i){
+            el.classList.remove("flipped");
+            var pos = Array.prototype.indexOf.call(board.children, el) + 1;
+            el.setAttribute("aria-label", "Card " + pos + " of 16, face down");
+          });
+          locked = false;
+          setStatus(missLines[missIdx % missLines.length]);
+          missIdx++;
+        }, reduced ? 420 : 820);
+      }
+    });
+    var newBtn = document.getElementById("memNew");
+    if (newBtn) newBtn.addEventListener("click", function(){ newGame(); haptic(10); });
+    newGame();
+    setStatus("Tap a card to start. The stickers are watching.");
+  }
+
+  /* ---------- 4) save-contact card ----------
+     A .vcf with exactly two routes in: Alfred's email and Telegram. */
+  var saveBtn = document.getElementById("saveContact");
+  if (saveBtn){
+    var saveLabel = document.getElementById("saveContactLabel");
+    var saveTimer = null;
+    saveBtn.addEventListener("click", function(){
+      var vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:Hemant Bhalsing",
+        "N:Bhalsing;Hemant;;;",
+        "EMAIL;TYPE=INTERNET:alfred-2101@muse.ai",
+        "URL:https://t.me/mrhb21",
+        "NOTE:Telegram @mrhb21 - Alfred reads the email inbox and passes things on.",
+        "END:VCARD"
+      ].join("\r\n") + "\r\n";
+      try {
+        var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "Hemant-Bhalsing.vcf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        if (saveLabel) saveLabel.textContent = "Contact card ready ✓";
+        haptic([20, 45, 20]);
+      } catch (e) {
+        if (saveLabel) saveLabel.textContent = "alfred-2101@muse.ai · @mrhb21";
+      }
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function(){
+        if (saveLabel) saveLabel.textContent = "Save contact card";
+      }, 3000);
     });
   }
 })();
